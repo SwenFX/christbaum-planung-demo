@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christbaum-Center Standortkarte und Einsatzplanung (Mock-up)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600&amp;family=Roboto:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4F0}
+a{color:#1C6C2F}a:hover{color:#1F2A22}
+.cc-mark:focus-visible{outline:3px solid #15311B;outline-offset:2px;border-radius:999px}
+.cc-row:focus-visible{outline:3px solid #1C6C2F;outline-offset:-3px}
+.pl{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.pl th,.pl td{border-bottom:1px solid #E9E7E0;padding:8px 8px;text-align:left;vertical-align:middle}
+.pl thead th{background:#F1F0EB;color:#5E5A4C;font-weight:500;font-size:12px}
+.pl tbody tr:last-child td,.pl tbody tr:last-child th{border-bottom:0}
+.hm{width:100%;min-width:1180px;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:clip;font-size:11px}
+.hm th,.hm td{padding:0;border-right:2px solid #FFFFFF;border-bottom:2px solid #FFFFFF;text-align:center;height:26px}
+.hm tbody th{text-align:left;padding:0 8px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-wrap{overflow:auto;max-height:calc(100vh - 90px)}
+.hm thead th{position:sticky;top:0;z-index:3;background:#FFFFFF}
+.hm tbody th,.hm tfoot th{position:sticky;left:0;z-index:2;background:#FFFFFF}
+.hm thead th:first-child{left:0;z-index:4}
+.hm-wrap .hm tfoot td,.hm-wrap .hm tfoot th{position:sticky;bottom:0;background:#FFFFFF}
+.hm-wrap .hm tfoot th{z-index:3}
+.cc-aushang{display:none}
+@page aushang{size:A4 landscape;margin:8mm}
+@media print{.pp>*{display:none!important}.pp>.cc-aushang{display:block!important}.pp .cc-aushang,.pp .cc-aushang *{visibility:visible!important}.cc-aushang-page{page:aushang;font-family:Roboto,Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cc-aushang-page:not(:last-child){break-after:page}.pp{background:#FFFFFF!important;min-height:0!important}}
+.cc-link{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#1C6C2F;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.cc-link:hover{color:#1F2A22}
+.cc-cell:focus-visible,.cc-link:focus-visible{outline:3px solid #15311B;outline-offset:-2px}
+@media print{body *{visibility:hidden}.cc-print,.cc-print *{visibility:visible}.cc-print{position:absolute;left:0;top:0;width:100%;border:0!important}.cc-noprint{display:none}}
+.cc-acc:focus-visible{outline:3px solid #1C6C2F;outline-offset:2px}
+.cc-acc:hover{border-color:#1C6C2F!important}
+.cc-chip:focus-visible,.cc-btn:focus-visible{outline:3px solid #1C6C2F;outline-offset:2px}
+
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600&amp;family=Roboto:wght@400;500;600&amp;display=swap"/>
+<style>
+body{margin:0;background:#F5F4F0}
+a{color:#1C6C2F}a:hover{color:#1F2A22}
+.cc-mark:focus-visible{outline:3px solid #15311B;outline-offset:2px;border-radius:999px}
+.cc-row:focus-visible{outline:3px solid #1C6C2F;outline-offset:-3px}
+.pl{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.pl th,.pl td{border-bottom:1px solid #E9E7E0;padding:8px 8px;text-align:left;vertical-align:middle}
+.pl thead th{background:#F1F0EB;color:#5E5A4C;font-weight:500;font-size:12px}
+.pl tbody tr:last-child td,.pl tbody tr:last-child th{border-bottom:0}
+.hm{width:100%;min-width:1180px;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:clip;font-size:11px}
+.hm th,.hm td{padding:0;border-right:2px solid #FFFFFF;border-bottom:2px solid #FFFFFF;text-align:center;height:26px}
+.hm tbody th{text-align:left;padding:0 8px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-wrap{overflow:auto;max-height:calc(100vh - 90px)}
+.hm thead th{position:sticky;top:0;z-index:3;background:#FFFFFF}
+.hm tbody th,.hm tfoot th{position:sticky;left:0;z-index:2;background:#FFFFFF}
+.hm thead th:first-child{left:0;z-index:4}
+.hm-wrap .hm tfoot td,.hm-wrap .hm tfoot th{position:sticky;bottom:0;background:#FFFFFF}
+.hm-wrap .hm tfoot th{z-index:3}
+.cc-aushang{display:none}
+@page aushang{size:A4 landscape;margin:8mm}
+@media print{.pp>*{display:none!important}.pp>.cc-aushang{display:block!important}.pp .cc-aushang,.pp .cc-aushang *{visibility:visible!important}.cc-aushang-page{page:aushang;font-family:Roboto,Arial,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cc-aushang-page:not(:last-child){break-after:page}.pp{background:#FFFFFF!important;min-height:0!important}}
+.cc-link{border:0;background:none;padding:0;font:inherit;font-weight:500;color:#1C6C2F;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.cc-link:hover{color:#1F2A22}
+.cc-cell:focus-visible,.cc-link:focus-visible{outline:3px solid #15311B;outline-offset:-2px}
+@media print{body *{visibility:hidden}.cc-print,.cc-print *{visibility:visible}.cc-print{position:absolute;left:0;top:0;width:100%;border:0!important}.cc-noprint{display:none}}
+.cc-acc:focus-visible{outline:3px solid #1C6C2F;outline-offset:2px}
+.cc-acc:hover{border-color:#1C6C2F!important}
+.cc-chip:focus-visible,.cc-btn:focus-visible{outline:3px solid #1C6C2F;outline-offset:2px}
+
+</style>
+</helmet>
+<div class="{{rootCls}}" style="font-variant-numeric: tabular-nums; font-family: Roboto, system-ui, sans-serif; color: #1F2A22; min-height: 100vh; background: #F5F4F0">
+
+<header style="background: #15311B; color: #FFFFFF; padding: 24px 32px 24px; border-bottom: 3px solid #E8B33A">
+<div style="max-width: 1920px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+<div style="display: flex; align-items: center; gap: 24px; min-width: 0">
+<div style="flex: none; width: 64px; height: 64px; border-radius: 14px; background: #E8B33A; display: flex; align-items: center; justify-content: center"><svg width="36" height="40" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1 L13 8 H10.5 L14.5 13.5 H9 V17 H7 V13.5 H1.5 L5.5 8 H3 Z" fill="#15311B"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="font-family: 'Roboto Slab', serif; font-weight: 600; font-size: 16px; color: #E8B33A">Christbaum-Center <span style="font-family: Roboto, system-ui, sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 0; color: #C9D9C4">· Tannenhof Beuchert</span></div>
+<h1 style="margin: 0; font-family: 'Roboto Slab', serif; font-weight: 600; font-size: 36px; line-height: 1.1">Einsatzplanung Saison 2026</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #D6E3D2; max-width: 640px">Jede Saisonkraft gibt im Planbogen Wunschstand und Wunschtage an. Die Planung verteilt daraus das Personal auf den Bedarf der Stände und rechnet bei jeder Änderung sofort neu.</p>
+<div style="align-self: flex-start; margin-top: 4px; padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 4px; font-size: 12px; color: #D6E3D2">Mock-up mit fiktivem Personal, Adressen und Telefonnummern</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; flex: 1 1 720px; max-width: 980px">
+<div style="background: #1F4229; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #C9D9C4">Deckung Saison</div><div style="font-family: 'Roboto Slab', serif; font-size: 28px; font-weight: 600; line-height: 1.2; color: #FFFFFF">{{kpi.cov}}</div></div>
+<div style="background: #1F4229; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #C9D9C4">Offene Schichten</div><div style="font-family: 'Roboto Slab', serif; font-size: 28px; font-weight: 600; line-height: 1.2; color: #F4A582">{{kpi.open}}</div></div>
+<div style="background: #1F4229; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #C9D9C4">Wunsch erfüllt</div><div style="font-family: 'Roboto Slab', serif; font-size: 28px; font-weight: 600; line-height: 1.2; color: #FFFFFF">{{kpi.wish}}</div></div>
+<div style="background: #1F4229; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #C9D9C4">Reserve-Tage</div><div style="font-family: 'Roboto Slab', serif; font-size: 28px; font-weight: 600; line-height: 1.2; color: #FFFFFF">{{kpi.res}}</div></div>
+<div style="background: #1F4229; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #C9D9C4">Saisonkräfte</div><div style="font-family: 'Roboto Slab', serif; font-size: 28px; font-weight: 600; line-height: 1.2; color: #FFFFFF">{{staffCount}}</div></div>
+<div style="background: #1F4229; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #C9D9C4">Stände</div><div style="font-family: 'Roboto Slab', serif; font-size: 28px; font-weight: 600; line-height: 1.2; color: #FFFFFF">{{count}}</div></div>
+</div>
+</div>
+</header>
+
+
+<section style="max-width: 1920px; margin: 0 auto; padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Abschnitte der Einsatzplanung" style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(246, 241, 228, 0.96); border: 1px solid #E2E0D8; border-radius: 10px">
+<span style="font-size: 13px; font-weight: 500; color: #1F2A22; margin-right: 4px">Springen zu:</span>
+<sc-for list="{{navItems}}" as="n" hint-placeholder-count="5"><button type="button" class="cc-btn" onClick="{{n.go}}" style="min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #1F2A22; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{n.label}}</button></sc-for>
+<button type="button" class="cc-btn" onClick="{{openApp}}" style="min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="2" fill="none" stroke="#E8B33A" stroke-width="1.6"></rect><circle cx="6" cy="12.3" r="0.9" fill="#E8B33A"></circle></svg>Mitarbeiter-Handy</button>
+<span style="flex: 1 1 auto"></span>
+<button type="button" class="cc-btn" onClick="{{openAll}}" style="min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #5E5A4C; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Alles aufklappen</button>
+<button type="button" class="cc-btn" onClick="{{closeAll}}" style="min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #5E5A4C; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Alles zuklappen</button>
+</nav>
+
+<div id="sec-matrix" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.matrix.toggle}}" aria-expanded="{{acc.matrix.open}}" style="{{acc.matrix.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Saisonübersicht</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.matrix.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.matrix.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.matrix.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.matrix.open}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 16px; border-bottom: 1px solid #E9E7E0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div><h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Saisonübersicht: Deckung je Stand und Tag</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C">Zahl im Feld = fehlende Personen. Klick auf ein Feld öffnet den Tageseinsatz des Stands, Klick auf einen Tag im Kopf wählt ihn für die Tabellen darunter. Klick auf den Standnamen zeigt, wer an welchem Tag dort arbeitet, Klick auf „R“ teilt die Person direkt ein. „1V 2R“ heißt: ein Verkauf fehlt, zwei passende sind in Reserve.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; font-size: 12px; color: #5E5A4C"><button type="button" class="cc-btn" onClick="{{mAll}}" style="min-height: 32px; padding: 4px 8px; border-radius: 6px; border: 1px solid #1C6C2F; background: #FFFFFF; color: #1C6C2F; font: inherit; font-size: 12px; cursor: pointer">{{mAllText}}</button>
+<button type="button" class="cc-btn" onClick="{{printPlan}}" style="min-height: 32px; padding: 4px 12px; border-radius: 6px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer">{{printPlanText}}</button>
+<span>Personenzeilen:</span><span style="padding: 1px 4px; border-radius: 3px; background: #15311B; color: #FFFFFF; font-weight: 600">MH</span>Leitung<span style="padding: 1px 4px; border-radius: 3px; background: #2E7D43; color: #FFFFFF; font-weight: 600">MH</span>Verkauf<span style="padding: 1px 4px; border-radius: 3px; background: #B9DBA9; color: #1F2A22; font-weight: 600">MH</span>Helfer<span style="padding: 1px 4px; border-radius: 3px; border: 1px dashed #1C6C2F; color: #1C6C2F; font-weight: 600">R</span>frei verfügbar (Reserve)<span style="padding: 1px 4px; color: #B5B0A3; font-weight: 600">•</span>an anderem Stand (Name beim Darüberfahren)<span style="padding: 1px 4px; border-radius: 3px; background: #7A1E12; color: #FFFFFF; font-weight: 600">K</span>krank<span style="padding: 1px 4px; border-radius: 3px; background: #2E7D43; color: #FFFFFF; font-weight: 600; outline: 2px dotted #C98A00; outline-offset: -2px">MH</span>Einzeltag, Nachbartag wäre frei<span style="padding: 1px 4px; border-radius: 3px; background: #2E7D43; color: #FFFFFF; font-weight: 600; border: 2px solid #D9381E">MH</span>mehr als {{maxRun}} Tage am Stück</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #5E5A4C">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #CFE3C8"></span>gedeckt</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #F3D9A0"></span>1 fehlt</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #D9774F"></span>2 und mehr fehlen</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #F1EFEA; border: 1px solid #E2E0D8; box-sizing: border-box"></span>geschlossen</span>
+</div>
+</div>
+<div class="hm-wrap" style="padding: 0 12px 12px">
+<table class="hm">
+<thead><tr><th scope="col" style="width: 10%; text-align: left; padding: 0 8px; font-size: 12px; color: #5E5A4C; font-weight: 500">Stand</th><sc-for list="{{mDays}}" as="d" hint-placeholder-count="34"><th scope="col" style="{{d.th}}"><button type="button" class="cc-chip" onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.aria}}" style="{{d.style}}"><span style="display: block">{{d.wd}}</span><span style="display: block; font-weight: 600">{{d.n}}</span></button></th></sc-for><th scope="col" style="width: 8%; font-size: 12px; color: #5E5A4C; font-weight: 500">Saison</th></tr></thead>
+<tbody>
+<sc-for list="{{mRows}}" as="r" hint-placeholder-count="18">
+<tr><th scope="row" style="color: #1F2A22"><button type="button" class="cc-link" onClick="{{r.toggle}}" aria-expanded="{{r.open}}" aria-label="{{r.toggleLabel}}" style="color: #1F2A22; text-decoration: none; font-weight: 600; width: 100%; overflow: hidden; text-overflow: ellipsis"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" style="{{r.chev}}"><path d="M6 4 L10 8 L6 12" fill="none" stroke="#5E5A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg> {{r.name}}</button></th><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="34"><td style="{{c.style}}"><button type="button" class="cc-cell" onClick="{{c.open}}" disabled="{{c.closed}}" title="{{c.tip}}" aria-label="{{c.tip}}" style="{{c.btn}}">{{c.txt}}<span style="font-size: 10px; font-weight: 500; line-height: 1">{{c.hint}}</span></button></td></sc-for><td style="{{r.totStyle}}">{{r.tot}}</td></tr>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{r.people}}" as="q" hint-placeholder-count="8">
+<tr><th scope="row" style="padding: 0 8px 0 16px; background: #FAFAF7"><button type="button" class="cc-link" onClick="{{q.open}}" title="{{q.title}}" style="font-size: 11px; width: 100%; overflow: hidden; text-overflow: ellipsis"><span style="display: inline-block; font-family: ui-monospace, 'Roboto Mono', Consolas, monospace; font-size: 11px; font-weight: 600; line-height: 16px; padding: 0 4px; border: 1px solid #C8C4B8; border-left: 3px solid #E8B33A; border-radius: 3px; background: #FFFFFF; color: #1F2A22; font-size: 10px; line-height: 14px">{{q.kz}}</span> {{q.name}}</button></th><sc-for list="{{q.cells}}" as="c" hint-placeholder-count="34"><td style="{{c.td}}"><button type="button" class="cc-cell" onClick="{{c.open}}" disabled="{{c.closed}}" title="{{c.tip}}" aria-label="{{c.tip}}" style="{{c.style}}">{{c.txt}}</button></td></sc-for><td style="background: #FAFAF7; font-size: 11px; color: #5E5A4C">{{q.tot}}</td></tr>
+</sc-for>
+</sc-if>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row" style="text-align: left; padding: 0 8px; font-size: 12px; font-weight: 500; color: #1F2A22">Alle Stände</th><sc-for list="{{mDays}}" as="d" hint-placeholder-count="34"><td style="{{d.footStyle}}">{{d.pct}}</td></sc-for><td style="font-size: 12px; font-weight: 500; color: #1F2A22">{{kpi.cov}}</td></tr></tfoot>
+</table>
+</div>
+</div>
+</sc-if>
+
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 16px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #5E5A4C"><strong style="color: #1F2A22; font-size: 14px">Tag wählen</strong><span>Prozent = besetzte Stellen von Bedarf an diesem Tag</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="34">
+<button class="cc-chip" type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}"><span style="display: block; font-size: 12px; font-weight: 500">{{d.label}}</span><span style="display: block; font-size: 11px">{{d.pct}}</span></button>
+</sc-for>
+</div>
+</div>
+
+<div id="sec-tag" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.tag.toggle}}" aria-expanded="{{acc.tag.open}}" style="{{acc.tag.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Besetzung des Tages</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.tag.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.tag.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.tag.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.tag.open}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 16px; border-bottom: 1px solid #E9E7E0"><h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Besetzung am {{dayName}}</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C">{{dayText}}</p></div>
+<div style="overflow-x: auto">
+<table class="pl">
+<thead><tr><th scope="col" style="width: 18%">Stand</th><th scope="col" style="width: 10%">Größe</th><th scope="col" style="width: 22%">Besetzt / Bedarf</th><th scope="col" style="width: 34%">Rollen besetzt / Bedarf</th><th scope="col" style="width: 16%">Ergebnis</th></tr></thead>
+<tbody>
+<sc-for list="{{covRows}}" as="c" hint-placeholder-count="18">
+<tr><th scope="row" style="font-weight: 500"><button type="button" class="cc-link" onClick="{{c.open}}">{{c.name}}</button></th><td style="color: #5E5A4C">{{c.size}}</td>
+<td><div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; min-width: 48px">{{c.filled}} / {{c.need}}</span><span style="flex: 1 1 auto; height: 8px; background: #E9E7E0; border-radius: 4px; overflow: hidden"><span style="{{c.bar}}"></span></span></div></td>
+<td style="{{c.leadStyle}}">{{c.lead}}</td><td style="{{c.resStyle}}">{{c.res}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+<div style="flex: 1 1 300px; max-width: 420px; min-width: 0; background: #15311B; color: #FFFFFF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5">
+<h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #E8B33A">So verteilt die Planung</h3>
+<p style="margin: 0; color: #D6E3D2">Pro Tag, nur mit Personen, die an diesem Wochentag können. Wer weniger Tage anbietet, kommt zuerst dran.</p>
+<div><strong>Rollen:</strong> Jeder Stand braucht eine feste Zahl an Standleitung, Verkauf und Helfern. Eine Leitung darf auch verkaufen oder helfen, Verkauf darf auch helfen, Helfer nur helfen.</div>
+<div><strong>1. Leitung:</strong> Jeder große Stand bekommt zuerst eine Standleitung.</div>
+<div><strong>2. Wunschstand:</strong> Alle anderen gehen an ihren Wunschstand, solange dort Bedarf ist.</div>
+<div><strong>3. Ausweichstand:</strong> Ist der voll, geht es zum nächstgelegenen Stand.</div>
+<div><strong>4. Umplanen:</strong> Wer „flexibel“ angekreuzt hat, füllt die größte Lücke.</div>
+<div><strong>5. Reserve:</strong> Wer übrig bleibt, steht als Springer bereit.</div>
+<p style="margin: 4px 0 0; color: #D6E3D2; font-size: 12px">Annahme im Mock-up: Große Stände brauchen am Wochenende 6 bis 10 Personen, unter der Woche 40 % davon, davon 1 Leitung und rund 30 % Helfer. Kleine Stände brauchen immer 1 Verkauf und 1 Helfer.</p>
+</div>
+</div>
+</sc-if>
+
+<div id="sec-auf" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.auf.toggle}}" aria-expanded="{{acc.auf.open}}" style="{{acc.auf.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Aufbau und Abbau</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.auf.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.auf.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.auf.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.auf.open}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 16px; border-bottom: 1px solid #E9E7E0"><h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Aufbau und Abbau</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C">{{crewText}} Aufbau am Tag vor der Eröffnung, Abbau nach Weihnachten. Team: großer Stand 4, kleiner Stand 2, mindestens 1 Fahrer. Eingeteilt wird, wer im Planbogen Auf- oder Abbau angekreuzt hat und an dem Tag nicht verkauft, zuerst Leute mit diesem Stand als Wunsch.</p></div>
+<div style="overflow-x: auto">
+<table class="pl">
+<thead><tr><th scope="col" style="width: 13%">Stand</th><th scope="col" style="width: 9%">Aufbau</th><th scope="col" style="width: 30%">Team Aufbau</th><th scope="col" style="width: 9%">Abbau</th><th scope="col" style="width: 30%">Team Abbau</th><th scope="col" style="width: 9%">Besetzt</th></tr></thead>
+<tbody>
+<sc-for list="{{crewRows}}" as="r" hint-placeholder-count="18">
+<tr><th scope="row" style="font-weight: 500">{{r.name}}</th><td>{{r.auf.date}}</td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 2px 8px"><sc-for list="{{r.auf.names}}" as="n" hint-placeholder-count="2"><button type="button" class="cc-link" onClick="{{n.open}}" style="font-size: 12px">{{n.name}}</button></sc-for></div><div style="font-size: 12px; color: #A3361A">{{r.auf.warn}}</div></td>
+<td>{{r.ab.date}}</td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 2px 8px"><sc-for list="{{r.ab.names}}" as="n" hint-placeholder-count="2"><button type="button" class="cc-link" onClick="{{n.open}}" style="font-size: 12px">{{n.name}}</button></sc-for></div><div style="font-size: 12px; color: #A3361A">{{r.ab.warn}}</div></td>
+<td><div style="{{r.auf.cntStyle}}">{{r.auf.count}}</div><div style="{{r.ab.cntStyle}}">{{r.ab.count}}</div></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<div id="sec-essen" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.essen.toggle}}" aria-expanded="{{acc.essen.open}}" style="{{acc.essen.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Verpflegung</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.essen.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.essen.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.essen.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.essen.open}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="{{orderCls}}" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+<div><div style="font-size: 11px; font-weight: 600; color: #5E5A4C">Bestellung Verpflegung</div><h3 style="margin: 2px 0 0; font-family: 'Roboto Slab', serif; font-size: 20px; color: #1F2A22">An: [Metzgerei, Ort]</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C">Woche {{orderWeek}} · Abholung oder Lieferung: Tannenhof Beuchert, Langenelzer Straße 1, 74838 Limbach-Laudenberg</p></div>
+<button type="button" class="cc-btn cc-noprint" onClick="{{printOrder}}" style="align-self: flex-start; min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Bestellung drucken</button>
+</div>
+<table class="pl" style="border: 1px solid #E9E7E0; border-radius: 8px">
+<thead><tr><th scope="col" style="width: 40%">Tag</th><th scope="col" style="width: 30%; text-align: right">Vesper (mittags)</th><th scope="col" style="width: 30%; text-align: right">Abendessen</th></tr></thead>
+<tbody>
+<sc-for list="{{orderRows}}" as="o" hint-placeholder-count="7">
+<tr><th scope="row" style="font-weight: 500">{{o.day}}</th><td style="text-align: right">{{o.v}}</td><td style="text-align: right">{{o.e}}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row" style="font-weight: 600; color: #1F2A22; border-top: 2px solid #15311B">Summe Woche</th><td style="text-align: right; font-weight: 600; border-top: 2px solid #15311B">{{orderV}}</td><td style="text-align: right; font-weight: 600; border-top: 2px solid #15311B">{{orderE}}</td></tr></tfoot>
+</table>
+<p style="margin: 0; font-size: 12px; color: #5E5A4C">Mengen aus den Einsatzbögen: alle Personen, die an dem Tag verkaufen, auf- oder abbauen und das Essen bestellt haben. Die Woche richtet sich nach dem oben gewählten Tag.</p>
+</div>
+<div style="flex: 1 1 300px; max-width: 420px; min-width: 0; background: #15311B; color: #FFFFFF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5">
+<h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #E8B33A">So läuft die Verpflegung</h3>
+<div><strong>Planbogen:</strong> Jede Person gibt an, ob sie normalerweise Vesper und Abendessen will.</div>
+<div><strong>Einsatzbogen:</strong> Pro Einsatztag lässt sich das in der Personenkarte ändern.</div>
+<div><strong>Metzger:</strong> Die Bestellung zählt pro Tag zusammen und lässt sich drucken oder als PDF verschicken.</div>
+<div><strong>Abrechnung:</strong> Die bestellten Essen werden später pro Person mit dem Lohn verrechnet.</div>
+<p style="margin: 4px 0 0; color: #D6E3D2; font-size: 12px">{{mealSeason}}</p>
+</div>
+</div>
+</sc-if>
+
+<div id="sec-plan" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.plan.toggle}}" aria-expanded="{{acc.plan.open}}" style="{{acc.plan.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Planbögen</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.plan.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.plan.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.plan.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.plan.open}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 16px; border-bottom: 1px solid #E9E7E0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<div><h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Planbögen 2026</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C">{{staffText}}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="cc-btn" type="button" onClick="{{showConf}}" aria-pressed="{{isConf}}" style="{{confStyle}}">Umgeplant, fest, Reserve</button>
+<button class="cc-btn" type="button" onClick="{{showAll}}" aria-pressed="{{isAll}}" style="{{allStyle}}">Alle {{staffCount}}</button>
+<sc-if value="{{hasEdits}}" hint-placeholder-val="{{ false }}"><button class="cc-btn" type="button" onClick="{{resetEdits}}" style="min-height: 40px; padding: 8px 12px; border-radius: 6px; border: 1px solid #A3361A; background: #FFFFFF; color: #A3361A; font: inherit; font-size: 13px; cursor: pointer">Wünsche zurücksetzen</button></sc-if>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table class="pl">
+<thead><tr><th scope="col" style="width: 17%">Name</th><th scope="col" style="width: 11%">Rolle</th><th scope="col" style="width: 16%">Wunschstand</th><th scope="col" style="width: 11%">Ausweich</th><th scope="col" style="width: 10%">Wunschtage</th><th scope="col" style="width: 8%">Flexibel</th><th scope="col" style="width: 17%">Einsatz am {{dayName}}</th><th scope="col" style="width: 10%">Saison</th></tr></thead>
+<tbody>
+<sc-for list="{{staffRows}}" as="p" hint-placeholder-count="12">
+<tr><th scope="row" style="font-weight: 500"><button type="button" class="cc-link" onClick="{{p.open}}">{{p.name}}</button></th><td style="color: #5E5A4C">{{p.role}}</td>
+<td><select aria-label="{{p.wishLabel}}" value="{{p.wish}}" onChange="{{p.setWish}}" style="width: 100%; min-height: 36px; border: 1px solid #D6D3CA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; color: #1F2A22; padding: 4px 8px"><option value="babenhausen">Babenhausen</option><option value="badschoenborn">Bad Schönborn</option><option value="bischofsheim">Bischofsheim</option><option value="bobenheim">Bobenheim</option><option value="bruchkoebel">Bruchköbel</option><option value="darmstadt">Darmstadt</option><option value="eltville">Eltville</option><option value="eschborn">Eschborn</option><option value="frankfurt">Frankfurt</option><option value="heidelberg">Heidelberg</option><option value="heppenheim">Heppenheim</option><option value="kronberg">Kronberg</option><option value="lampertheim">Lampertheim</option><option value="mainz">Mainz</option><option value="mannheim">Mannheim</option><option value="pfungstadt">Pfungstadt</option><option value="raunheim">Raunheim</option><option value="wiesbaden">Wiesbaden</option></select></td>
+<td style="color: #5E5A4C">{{p.wish2}}</td><td>{{p.pat}}</td>
+<td><input type="checkbox" checked="{{p.flex}}" onChange="{{p.toggleFlex}}" aria-label="{{p.flexLabel}}" style="width: 20px; height: 20px; accent-color: #1C6C2F; cursor: pointer"/></td>
+<td><span style="{{p.chip}}">{{p.status}}</span></td><td style="color: #5E5A4C">{{p.season}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<div id="sec-abr" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.abr.toggle}}" aria-expanded="{{acc.abr.open}}" style="{{acc.abr.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Abrechnung</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.abr.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.abr.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.abr.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.abr.open}}" hint-placeholder-val="{{ true }}">
+<div class="{{payCls}}" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 16px; border-bottom: 1px solid #E9E7E0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start">
+<div><h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Lohnliste Saison 2026</h3><p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C; max-width: 760px">Aus den tatsächlich geleisteten Tagen: Standdienst je Rolle, Auf- und Abbau, abzüglich der bestellten Essen. Ausfalltage werden nicht bezahlt. Die Sätze sind Beispiele. Auszahlung vor Steuern und Abgaben, Beschäftigungsart und Pauschalversteuerung klärt der Steuerberater.</p></div>
+<div class="cc-noprint" style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" class="cc-btn" onClick="{{exportCsv}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Als Excel-Datei (CSV)</button>
+<button type="button" class="cc-btn" onClick="{{printPay}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid #1C6C2F; background: #FFFFFF; color: #1C6C2F; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Drucken</button>
+</div>
+</div>
+<div class="cc-noprint" style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; padding: 8px 12px; background: #FAFAF7; border: 1px solid #E9E7E0; border-radius: 8px">
+<strong style="font-size: 13px; color: #1F2A22; align-self: center">Sätze in Euro:</strong>
+<sc-for list="{{rateFields}}" as="f" hint-placeholder-count="6"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5E5A4C">{{f.label}}<input type="number" min="0" step="0.5" value="{{f.val}}" onChange="{{f.set}}" aria-label="{{f.aria}}" style="width: 110px; min-height: 36px; border: 1px solid #D6D3CA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1F2A22; padding: 4px 8px; box-sizing: border-box"/></label></sc-for>
+<button type="button" class="cc-btn" onClick="{{resetRates}}" style="min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 0; background: transparent; color: #1C6C2F; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: underline">Beispielsätze</button>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table class="pl">
+<thead><tr><th scope="col" style="width: 15%">Name</th><th scope="col" style="width: 9%">Rolle</th><th scope="col" style="width: 20%">Standdienste</th><th scope="col" style="width: 7%; text-align: right">Auf-/Abbau</th><th scope="col" style="width: 6%; text-align: right">Ausfall</th><th scope="col" style="width: 9%; text-align: right">Essen V / A</th><th scope="col" style="width: 11%; text-align: right">Brutto</th><th scope="col" style="width: 11%; text-align: right">Abzug Essen</th><th scope="col" style="width: 12%; text-align: right">Auszahlung</th></tr></thead>
+<tbody>
+<sc-for list="{{payRows}}" as="r" hint-placeholder-count="12">
+<tr><th scope="row" style="font-weight: 500"><button type="button" class="cc-link" onClick="{{r.open}}">{{r.name}}</button></th><td style="color: #5E5A4C">{{r.role}}</td><td style="font-size: 12px">{{r.dienste}}</td><td style="text-align: right">{{r.crew}}</td><td style="text-align: right; color: #7A1E12">{{r.sick}}</td><td style="text-align: right">{{r.meals}}</td><td style="text-align: right">{{r.gross}}</td><td style="text-align: right; color: #5E5A4C">{{r.ded}}</td><td style="text-align: right; font-weight: 600">{{r.net}}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row" colspan="6" style="border-top: 2px solid #15311B; color: #1F2A22">Summe, {{payCount}} Personen</th><td style="border-top: 2px solid #15311B; font-weight: 600; text-align: right">{{payGross}}</td><td style="border-top: 2px solid #15311B; font-weight: 600; text-align: right">{{payDed}}</td><td style="border-top: 2px solid #15311B; font-weight: 600; text-align: right">{{payNet}}</td></tr></tfoot>
+</table>
+</div>
+</div>
+</sc-if>
+<div id="sec-karte" style="scroll-margin-top: 112px"><button type="button" class="cc-acc" onClick="{{acc.karte.toggle}}" aria-expanded="{{acc.karte.open}}" style="{{acc.karte.style}}"><span style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">Standortkarte</span><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; color: #5E5A4C; text-align: left">{{acc.karte.sum}}</span><span style="font-size: 13px; font-weight: 500; color: #1C6C2F; white-space: nowrap">{{acc.karte.verb}}</span><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="{{acc.karte.chev}}"><path d="M4 6 L8 10 L12 6" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<sc-if value="{{acc.karte.open}}" hint-placeholder-val="{{ false }}">
+<main style="padding: 16px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<aside style="flex: 1 1 300px; max-width: 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 16px 12px; border-bottom: 1px solid #E9E7E0">
+<h2 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Stände nach Entfernung</h2>
+<p style="margin: 4px 0 0; font-size: 13px; color: #5E5A4C">{{selText}}</p>
+</div>
+<div style="padding: 16px 16px; border-bottom: 1px solid #E9E7E0; background: #FAFAF7; min-height: 340px; box-sizing: border-box" aria-live="polite">
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div>
+<div style="font-size: 11px; font-weight: 600; color: #5E5A4C">Christbaum-Center</div>
+<h3 style="margin: 2px 0 2px; font-family: 'Roboto Slab', serif; font-size: 20px; color: #1F2A22">{{active.name}}</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #5E5A4C">{{active.approach}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12px">
+<div style="background: #F1F0EB; border-radius: 6px; padding: 8px 8px"><div style="color: #5E5A4C">Zur Zentrale</div><div style="font-weight: 500; font-size: 14px; color: #1F2A22">{{active.km}} km</div><div style="color: #5E5A4C">Luftlinie</div></div>
+<div style="background: #F1F0EB; border-radius: 6px; padding: 8px 8px"><div style="color: #5E5A4C">Saison</div><div style="font-weight: 500; font-size: 13px; color: #1F2A22">{{active.from}}</div><div style="color: #5E5A4C">bis {{active.until}}</div></div>
+</div>
+<div style="font-size: 12px">
+<div style="color: #5E5A4C; margin-bottom: 4px">Öffnungszeiten</div>
+<sc-for list="{{active.hours}}" as="h" hint-placeholder-count="3">
+<div style="color: #1F2A22">{{h}}</div>
+</sc-for>
+<sc-if value="{{active.hasNote}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 4px; color: #8A4B00; font-weight: 500">{{active.note}}</div>
+</sc-if>
+</div>
+<div style="border-top: 1px solid #E9E7E0; padding-top: 8px; font-size: 12px">
+<div style="display: flex; justify-content: space-between; gap: 8px; color: #5E5A4C"><span>Personal am {{dayName}}</span><strong style="{{active.covStyle}}">{{active.filled}} von {{active.need}}</strong></div>
+<div style="margin-top: 4px; line-height: 1.45; color: #1F2A22">{{active.names}}</div>
+<div style="margin-top: 2px; color: #5E5A4C">{{active.leadText}}</div>
+</div>
+<div style="border-top: 1px solid #E9E7E0; padding-top: 8px">
+<div style="font-size: 11px; color: #5E5A4C; margin-bottom: 8px">Warenkennzahlen aus der Planung (folgt)</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 11px; color: #5E5A4C">
+<div><div style="font-size: 14px; font-weight: 500; color: #8C8676">–</div>Geliefert</div>
+<div><div style="font-size: 14px; font-weight: 500; color: #8C8676">–</div>Verkauft</div>
+<div><div style="font-size: 14px; font-weight: 500; color: #8C8676">–</div>Bestand</div>
+</div>
+</div>
+<div style="font-size: 12px; color: #1C6C2F">{{active.domain}} · {{active.selHint}}</div>
+</div>
+</sc-if>
+<sc-if value="{{noActive}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 11px; font-weight: 600; color: #5E5A4C">Standdetails</div>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: #5E5A4C">Fahre über einen Stand auf der Karte oder in der Liste. Hier erscheinen dann Lage, Saison, Öffnungszeiten und später die Kennzahlen aus der Planung.</p>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{stands}}" as="s" hint-placeholder-count="18">
+<button class="cc-row" type="button" onMouseEnter="{{s.enter}}" onMouseLeave="{{s.leave}}" onFocus="{{s.enter}}" onBlur="{{s.leave}}" onClick="{{s.toggle}}" aria-pressed="{{s.isSel}}" style="{{s.rowStyle}}">
+<span style="{{s.dotStyle}}"></span>
+<span style="flex: 1 1 auto; min-width: 0; text-align: left">
+<span style="display: block; font-weight: 500; font-size: 14px">{{s.name}}</span>
+<span style="display: block; font-size: 12px; color: #5E5A4C">ab {{s.from}}</span>
+</span>
+<span style="font-family: 'Roboto Slab', serif; font-size: 14px; font-weight: 600; color: #1C6C2F">{{s.km}} km</span>
+</button>
+</sc-for>
+</div>
+</aside>
+
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; width: 100%; max-width: 820px; aspect-ratio: 700 / 905; background: #E9E7E0; border: 1px solid #E2E0D8; border-radius: 12px; overflow: hidden">
+<svg viewBox="0 0 700 905" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<path d="{{odenwald}}" fill="#D3E0C4" stroke="#BFD1AE" stroke-width="2"></path>
+<text x="{{owLabel.x}}" y="{{owLabel.y}}" font-family="Roboto Slab, serif" font-size="20" font-style="italic" fill="#5C7A53" text-anchor="middle">Odenwald</text>
+<path d="{{rhein}}" fill="none" stroke="#A9C7DA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{main}}" fill="none" stroke="#A9C7DA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{neckar}}" fill="none" stroke="#A9C7DA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<sc-for list="{{riverLabels}}" as="r" hint-placeholder-count="3">
+<text x="{{r.x}}" y="{{r.y}}" font-size="13" font-style="italic" fill="#4E7591" text-anchor="middle">{{r.t}}</text>
+</sc-for>
+<sc-for list="{{towns}}" as="t" hint-placeholder-count="5">
+<circle cx="{{t.x}}" cy="{{t.y}}" r="2.5" fill="#8C8676"></circle>
+<text x="{{t.lx}}" y="{{t.ly}}" font-size="12" fill="#6A6555">{{t.n}}</text>
+</sc-for>
+<line x1="{{line.x1}}" y1="{{line.y1}}" x2="{{line.x2}}" y2="{{line.y2}}" stroke="#15311B" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round" class="cc-flow" style="opacity: {{line.op}}"></line>
+</svg>
+
+<div style="position: absolute; left: {{hub.left}}; top: {{hub.top}}; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none">
+<div style="width: 34px; height: 34px; border-radius: 50%; background: #E8B33A; border: 3px solid #15311B; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1 L13 8 H10.5 L14.5 13.5 H9 V17 H7 V13.5 H1.5 L5.5 8 H3 Z" fill="#15311B"></path></svg>
+</div>
+</div>
+<div style="position: absolute; left: {{hub.left}}; top: {{hub.top}}; transform: translate(-100%, 22px); background: #15311B; color: #FFFFFF; padding: 4px 8px; border-radius: 4px; font-size: 12px; line-height: 1.3; white-space: nowrap; pointer-events: none">
+<strong style="font-family: 'Roboto Slab', serif; color: #E8B33A">Tannenhof Beuchert</strong><br/>Zentrale · Limbach-Laudenberg
+</div>
+
+<sc-for list="{{stands}}" as="s" hint-placeholder-count="18">
+<button class="cc-mark" type="button" aria-label="{{s.aria}}" onMouseEnter="{{s.enter}}" onMouseLeave="{{s.leave}}" onFocus="{{s.enter}}" onBlur="{{s.leave}}" onClick="{{s.toggle}}" aria-pressed="{{s.isSel}}" style="position: absolute; left: {{s.left}}; top: {{s.top}}; transform: translate(-50%, -50%); width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<span style="{{s.pinStyle}}"></span>
+<span style="{{s.labelStyle}}">{{s.name}} <span style="{{s.covStyle}}">{{s.cov}}</span></span>
+</button>
+</sc-for>
+
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: {{mid.left}}; top: {{mid.top}}; transform: translate(-50%, -50%); background: #15311B; color: #FFFFFF; font-family: 'Roboto Slab', serif; font-weight: 600; font-size: 14px; padding: 4px 8px; border-radius: 999px; border: 2px solid #E8B33A; white-space: nowrap; pointer-events: none">{{active.km}} km</div>
+</sc-if>
+
+<div style="position: absolute; left: 12px; bottom: 12px; background: rgba(255, 255, 255, 0.92); border: 1px solid #E2E0D8; border-radius: 8px; padding: 8px 8px; font-size: 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #E8B33A; border: 2px solid #15311B; box-sizing: border-box"></span>Zentrale Tannenhof</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #1C6C2F; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #1C6C2F"></span>Christbaum-Center</div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #E8B33A; border: 2px solid #15311B; box-sizing: border-box"></span>Für Planung ausgewählt</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5E5A4C; max-width: 820px">Darüberfahren zeigt die Luftlinie zur Zentrale und die Details links, Klicken wählt einen Stand für die Planung aus. Stände und Öffnungszeiten aus christbaum-center.de, Stand 10.12.2026. Kartenhintergrund vereinfacht, Mainz und Wiesbaden leicht versetzt dargestellt.</p>
+</section>
+</main>
+</sc-if>
+
+</section>
+
+<sc-if value="{{dlgSlot}}" hint-placeholder-val="{{ false }}">
+<div data-keep="dlg" style="position: fixed; inset: 0; z-index: 50; background: rgba(21, 49, 27, 0.55); overflow-y: auto; padding: 28px 16px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-label="{{slot.title}}" style="max-width: 900px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3)">
+<div style="background: #15311B; color: #FFFFFF; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div><div style="font-size: 11px; font-weight: 600; color: #E8B33A">Tageseinsatz</div>
+<h2 style="margin: 2px 0 4px; font-family: 'Roboto Slab', serif; font-size: 28px">{{slot.title}}</h2>
+<div style="font-size: 13px; color: #D6E3D2"><strong style="{{slot.covStyle}}">{{slot.filled}} von {{slot.need}} besetzt</strong> · {{slot.lead}}</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="cc-btn" onClick="{{slot.prev}}" disabled="{{slot.noPrev}}" style="min-height: 40px; padding: 8px 12px; border-radius: 6px; border: 1px solid #E8B33A; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align: -1px; margin-right: 4px"><path d="M10 4 L6 8 L10 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Vortag</button>
+<button type="button" class="cc-btn" onClick="{{slot.next}}" disabled="{{slot.noNext}}" style="min-height: 40px; padding: 8px 12px; border-radius: 6px; border: 1px solid #E8B33A; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">Folgetag<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align: -1px; margin-left: 4px"><path d="M6 4 L10 8 L6 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button type="button" class="cc-btn" onClick="{{closeDlg}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 0; background: #E8B33A; color: #1F2A22; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Schließen</button>
+</div></div>
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{slot.closed}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #5E5A4C">Der Stand hat an diesem Tag geschlossen.</p></sc-if>
+<sc-if value="{{slot.isOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Eingeteilt</h3>
+<div style="overflow-x: auto; border: 1px solid #E9E7E0; border-radius: 8px">
+<table class="pl">
+<thead><tr><th scope="col" style="width: 21%">Name</th><th scope="col" style="width: 12%">Rolle</th><th scope="col" style="width: 7%">Fahrer</th><th scope="col" style="width: 16%">Telefon</th><th scope="col" style="width: 17%">Einteilung</th><th scope="col" style="width: 27%">Verschieben</th></tr></thead>
+<tbody>
+<sc-for list="{{slot.members}}" as="m" hint-placeholder-count="6">
+<tr><th scope="row"><button type="button" class="cc-link" onClick="{{m.open}}">{{m.name}}</button></th><td style="color: #5E5A4C">{{m.role}}</td><td style="color: #5E5A4C">{{m.driver}}</td><td style="white-space: nowrap"><a href="{{m.tel}}">{{m.phone}}</a></td><td><span style="display: inline-flex; align-items: center; gap: 8px"><span style="{{m.chip}}">{{m.how}}</span><sc-if value="{{m.locked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="gesichert"><title>Gesichert: bleibt hier, bis du die Wünsche zurücksetzt</title><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#4E4A3E" stroke-width="1.6"></rect><path d="M5.5 7 V5 a2.5 2.5 0 0 1 5 0 V7" fill="none" stroke="#4E4A3E" stroke-width="1.6"></path></svg></sc-if></span></td>
+<td><div style="display: flex; gap: 8px; align-items: center"><select aria-label="{{m.label}}" value="{{m.val}}" onChange="{{m.move}}" style="flex: 1 1 auto; min-width: 0; min-height: 36px; border: 1px solid #D6D3CA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; color: #1F2A22; padding: 4px 8px"><option value="babenhausen">Babenhausen</option><option value="badschoenborn">Bad Schönborn</option><option value="bischofsheim">Bischofsheim</option><option value="bobenheim">Bobenheim</option><option value="bruchkoebel">Bruchköbel</option><option value="darmstadt">Darmstadt</option><option value="eltville">Eltville</option><option value="eschborn">Eschborn</option><option value="frankfurt">Frankfurt</option><option value="heidelberg">Heidelberg</option><option value="heppenheim">Heppenheim</option><option value="kronberg">Kronberg</option><option value="lampertheim">Lampertheim</option><option value="mainz">Mainz</option><option value="mannheim">Mannheim</option><option value="pfungstadt">Pfungstadt</option><option value="raunheim">Raunheim</option><option value="wiesbaden">Wiesbaden</option><option value="off">Abziehen (frei stellen)</option></select>
+<button type="button" class="cc-btn" onClick="{{m.sick}}" aria-label="{{m.sickLabel}}" style="min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 1px solid #7A1E12; background: #FFFFFF; color: #7A1E12; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap">Ausfall</button>
+<sc-if value="{{m.isFix}}" hint-placeholder-val="{{ false }}"><button type="button" class="cc-btn" onClick="{{m.auto}}" title="Festschreibung aufheben, Planung entscheidet" style="min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #5E5A4C; font: inherit; font-size: 12px; cursor: pointer">Automatisch</button></sc-if></div></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{slot.noMembers}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #A3361A">Noch niemand eingeteilt.</p></sc-if>
+<sc-if value="{{slot.hasSick}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #FBEDEA; border: 1px solid #E4B5AC">
+<strong style="font-size: 14px; color: #7A1E12">Ausgefallen an diesem Tag</strong>
+<sc-for list="{{slot.sickList}}" as="x" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px"><button type="button" class="cc-link" onClick="{{x.open}}">{{x.name}}</button><a href="{{x.tel}}">{{x.phone}}</a><span style="color: #5E5A4C">Tag gestrichen, kein Essen, zählt nicht zur Besetzung</span><button type="button" class="cc-btn" onClick="{{x.undo}}" style="min-height: 34px; padding: 4px 8px; border-radius: 6px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #5E5A4C; font: inherit; font-size: 12px; cursor: pointer">Rückgängig</button></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 16px; color: #1F2A22">Person ergänzen</h3>
+<p style="margin: 0; font-size: 13px; color: #5E5A4C">Vorschläge: zuerst Reserve, dann Leute mit diesem Stand als Wunsch oder Ausweich, die gerade woanders stehen. Wer ergänzt wird, wird dort abgezogen. Wer ergänzt oder verschoben wird, ist „fest eingeplant“. Die übrigen behalten ihre Einteilung und werden nur gesichert (Schloss), damit die Planung niemanden still verschiebt.</p>
+<div style="overflow-x: auto; border: 1px solid #E9E7E0; border-radius: 8px">
+<table class="pl">
+<thead><tr><th scope="col" style="width: 19%">Name</th><th scope="col" style="width: 11%">Rolle</th><th scope="col" style="width: 14%">Wunschstand</th><th scope="col" style="width: 7%">Fahrer</th><th scope="col" style="width: 15%">Telefon</th><th scope="col" style="width: 19%">An diesem Tag</th><th scope="col" style="width: 15%">Aktion</th></tr></thead>
+<tbody>
+<sc-for list="{{slot.cand}}" as="c" hint-placeholder-count="8">
+<tr><th scope="row"><button type="button" class="cc-link" onClick="{{c.open}}">{{c.name}}</button></th><td style="color: #5E5A4C">{{c.role}}</td><td style="color: #5E5A4C">{{c.wish}}</td><td style="color: #5E5A4C">{{c.driver}}</td><td style="white-space: nowrap"><a href="{{c.tel}}">{{c.phone}}</a></td><td><span style="{{c.chip}}">{{c.now}}</span></td>
+<td><button type="button" class="cc-btn" onClick="{{c.add}}" aria-label="{{c.label}}" style="min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer">+ Ergänzen</button></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{dlgApp}}" hint-placeholder-val="{{ false }}">
+<div data-keep="dlg" style="position: fixed; inset: 0; z-index: 50; background: rgba(21, 49, 27, 0.7); overflow-y: auto; padding: 24px 16px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-label="Handy-Ansicht von {{app.name}}" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; max-width: 980px; margin: 0 auto">
+<div style="width: 390px; max-width: 100%; height: min(820px, calc(100vh - 48px)); border: 10px solid #1F2A22; border-radius: 40px; background: #F5F4F0; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); box-sizing: border-box">
+<div style="background: #15311B; color: #FFFFFF; padding: 24px 16px 0">
+<div style="font-size: 11px; font-weight: 600; color: #E8B33A">Tannenhof · Saison 2026</div>
+<div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; margin-top: 2px">{{app.name}} <span style="display: inline-block; font-family: ui-monospace, 'Roboto Mono', Consolas, monospace; font-size: 11px; font-weight: 600; line-height: 16px; padding: 0 4px; border: 1px solid #C8C4B8; border-left: 3px solid #E8B33A; border-radius: 3px; background: #FFFFFF; color: #1F2A22; vertical-align: 3px">{{app.kz}}</span></div>
+<div style="font-size: 13px; color: #D6E3D2; margin-top: 2px">{{app.role}} · {{app.count}}</div>
+<div role="tablist" aria-label="Ansicht" style="display: flex; margin-top: 12px"><button type="button" role="tab" aria-selected="{{app.tabPlan}}" onClick="{{app.showPlan}}" style="{{app.planStyle}}">Mein Einsatzplan</button><button type="button" role="tab" aria-selected="{{app.tabBogen}}" onClick="{{app.showBogen}}" style="{{app.bogenStyle}}">Mein Planbogen</button></div>
+</div>
+<div data-keep="app" style="flex: 1 1 auto; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{app.tabPlan}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{app.items}}" as="i" hint-placeholder-count="4">
+<div style="{{i.box}}">
+<div style="font-size: 12px; font-weight: 500; color: #5E5A4C">{{i.date}}</div>
+<div style="font-family: 'Roboto Slab', serif; font-size: 16px; font-weight: 600; color: #1F2A22">{{i.what}}</div>
+<div style="font-size: 13px; color: #5E5A4C">{{i.sub}}</div>
+<sc-if value="{{i.hasLead}}" hint-placeholder-val="{{ true }}"><a href="{{i.leadTel}}" style="font-size: 13px; color: #1C6C2F; font-weight: 600">{{i.lead}} · {{i.leadPhone}}</a></sc-if>
+<sc-if value="{{i.hasMeal}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px"><button type="button" aria-pressed="{{i.vOn}}" onClick="{{i.toggleV}}" style="{{i.vStyle}}">{{i.vText}}</button><button type="button" aria-pressed="{{i.eOn}}" onClick="{{i.toggleE}}" style="{{i.eStyle}}">{{i.eText}}</button></div></sc-if>
+<sc-if value="{{i.canSick}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{i.sick}}" style="min-height: 40px; border-radius: 8px; border: 1px solid #7A1E12; background: #FFFFFF; color: #7A1E12; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Ich bin krank, kann nicht kommen</button></sc-if>
+<sc-if value="{{i.isSick}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{i.undo}}" style="min-height: 40px; border-radius: 8px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #5E5A4C; font: inherit; font-size: 13px; cursor: pointer">Doch wieder gesund, ich komme</button></sc-if>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{app.tabBogen}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{app.sent}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px; border-radius: 12px; background: #E3EFDF; border: 1px solid #9CC48E; color: #1F2A22; font-size: 14px; font-weight: 500">Danke! Dein Planbogen ist im Büro angekommen.</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0D8">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 500; color: #1F2A22">Wo willst du am liebsten arbeiten?<select value="{{person.wish}}" onChange="{{person.setWish}}" style="min-height: 44px; border: 1px solid #D6D3CA; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1F2A22; padding: 4px 8px"><option value="babenhausen">Babenhausen</option><option value="badschoenborn">Bad Schönborn</option><option value="bischofsheim">Bischofsheim</option><option value="bobenheim">Bobenheim</option><option value="bruchkoebel">Bruchköbel</option><option value="darmstadt">Darmstadt</option><option value="eltville">Eltville</option><option value="eschborn">Eschborn</option><option value="frankfurt">Frankfurt</option><option value="heidelberg">Heidelberg</option><option value="heppenheim">Heppenheim</option><option value="kronberg">Kronberg</option><option value="lampertheim">Lampertheim</option><option value="mainz">Mainz</option><option value="mannheim">Mannheim</option><option value="pfungstadt">Pfungstadt</option><option value="raunheim">Raunheim</option><option value="wiesbaden">Wiesbaden</option></select></label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #1F2A22"><input type="checkbox" checked="{{person.flex}}" onChange="{{person.toggleFlex}}" style="width: 22px; height: 22px; accent-color: #1C6C2F"/>Ich helfe auch an anderen Ständen aus</label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0D8">
+<div style="font-size: 13px; font-weight: 500; color: #1F2A22">An welchen Tagen kannst du? <span style="font-weight: 500; color: #5E5A4C">({{app.wd}} gewählt)</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{app.days}}" as="d" hint-placeholder-count="34"><button type="button" aria-pressed="{{d.on}}" onClick="{{d.toggle}}" style="{{d.style}}">{{d.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0D8">
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #1F2A22"><input type="checkbox" checked="{{app.driver}}" onChange="{{app.setDriver}}" style="width: 22px; height: 22px; accent-color: #1C6C2F"/>Ich kann fahren (Führerschein)</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #1F2A22"><input type="checkbox" checked="{{person.auf}}" onChange="{{person.setAuf}}" style="width: 22px; height: 22px; accent-color: #1C6C2F"/>Ich helfe beim Aufbau</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #1F2A22"><input type="checkbox" checked="{{person.ab}}" onChange="{{person.setAb}}" style="width: 22px; height: 22px; accent-color: #1C6C2F"/>Ich helfe beim Abbau</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #1F2A22"><input type="checkbox" checked="{{person.mv}}" onChange="{{person.setMv}}" style="width: 22px; height: 22px; accent-color: #1C6C2F"/>Mittags Vesper</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #1F2A22"><input type="checkbox" checked="{{person.me}}" onChange="{{person.setMe}}" style="width: 22px; height: 22px; accent-color: #1C6C2F"/>Abends Essen am Hof</label>
+</div>
+<button type="button" onClick="{{app.send}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Planbogen absenden</button>
+</sc-if>
+</div>
+</div>
+<div style="flex: 1 1 300px; max-width: 420px; background: #FFFFFF; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; color: #1F2A22">
+<div style="font-size: 11px; font-weight: 600; color: #5E5A4C">Handy-Ansicht für Saisonkräfte</div>
+<h2 style="margin: 0; font-family: 'Roboto Slab', serif; font-size: 20px; color: #1F2A22">So sieht es {{app.name}}</h2>
+<div><strong>Mein Planbogen:</strong> Wunschstand, Wunschtage, Auf- und Abbau, Fahrer und Essen. Kein Papier ausfüllen und abtippen: Es landet direkt in der Planung.</div>
+<div><strong>Mein Einsatzplan:</strong> Wo und wann, in welcher Rolle, wer die Standleitung ist, mit Telefonnummer.</div>
+<div><strong>Krankmeldung:</strong> Ein Knopf, und im Büro ist die Lücke sofort rot. Das Essen fällt für den Tag automatisch weg.</div>
+<p style="margin: 0; font-size: 12px; color: #5E5A4C">Alles, was hier geändert wird, wirkt sofort in der Planung, der Metzger-Bestellung und der Abrechnung.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px">
+<button type="button" class="cc-btn" onClick="{{app.toPerson}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid #1C6C2F; background: #FFFFFF; color: #1C6C2F; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Zur Personenkarte</button>
+<button type="button" class="cc-btn" onClick="{{closeDlg}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 0; background: #E8B33A; color: #1F2A22; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Schließen</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{dlgPerson}}" hint-placeholder-val="{{ false }}">
+<div data-keep="dlg" style="position: fixed; inset: 0; z-index: 50; background: rgba(21, 49, 27, 0.55); overflow-y: auto; padding: 28px 16px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-label="{{person.name}}" style="max-width: 1080px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3)">
+<div style="background: #15311B; color: #FFFFFF; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div><div style="font-size: 11px; font-weight: 600; color: #E8B33A">Personenkarte · Planbogen 2026</div>
+<h2 style="margin: 2px 0 4px; font-family: 'Roboto Slab', serif; font-size: 28px">{{person.name}} <span style="display: inline-block; font-family: ui-monospace, 'Roboto Mono', Consolas, monospace; font-size: 11px; font-weight: 600; line-height: 16px; padding: 0 4px; border: 1px solid #C8C4B8; border-left: 3px solid #E8B33A; border-radius: 3px; background: #FFFFFF; color: #1F2A22; vertical-align: 4px; color: #1F2A22">{{person.kz}}</span></h2>
+<div style="font-size: 13px; color: #D6E3D2">Rolle: {{person.role}} · Fahrer: {{person.driver}} · Wunschtage laut Planbogen: {{person.pat}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; font-size: 14px">
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 C5.2 1.5 3.2 3.6 3.2 6.2 C3.2 9.8 8 14.5 8 14.5 C8 14.5 12.8 9.8 12.8 6.2 C12.8 3.6 10.8 1.5 8 1.5 Z" fill="none" stroke="#E8B33A" stroke-width="1.6"></path><circle cx="8" cy="6.2" r="1.8" fill="#E8B33A"></circle></svg>{{person.street}}, {{person.city}}</span>
+<a href="{{person.tel}}" style="display: inline-flex; align-items: center; gap: 8px; color: #FFFFFF; font-weight: 600"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.8 L6.6 4.6 L5.3 6.2 C6.1 7.9 8.1 9.9 9.8 10.7 L11.4 9.4 L14.2 11.5 L13 14 C7.3 13.6 2.4 8.7 2 3 Z" fill="none" stroke="#E8B33A" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{person.phone}}</a>
+</div></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="cc-btn" onClick="{{person.openApp}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid #E8B33A; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Handy-Ansicht</button><button type="button" class="cc-btn" onClick="{{closeDlg}}" style="min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 0; background: #E8B33A; color: #1F2A22; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Schließen</button></div>
+</div>
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5E5A4C">Rolle<select value="{{person.roleKey}}" onChange="{{person.setRole}}" style="min-width: 150px; min-height: 36px; border: 1px solid #D6D3CA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; color: #1F2A22; padding: 4px 8px"><option value="lead">Standleitung</option><option value="sale">Verkauf</option><option value="help">Helfer</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5E5A4C">Wunschstand<select value="{{person.wish}}" onChange="{{person.setWish}}" style="min-width: 180px; min-height: 36px; border: 1px solid #D6D3CA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; color: #1F2A22; padding: 4px 8px"><option value="babenhausen">Babenhausen</option><option value="badschoenborn">Bad Schönborn</option><option value="bischofsheim">Bischofsheim</option><option value="bobenheim">Bobenheim</option><option value="bruchkoebel">Bruchköbel</option><option value="darmstadt">Darmstadt</option><option value="eltville">Eltville</option><option value="eschborn">Eschborn</option><option value="frankfurt">Frankfurt</option><option value="heidelberg">Heidelberg</option><option value="heppenheim">Heppenheim</option><option value="kronberg">Kronberg</option><option value="lampertheim">Lampertheim</option><option value="mainz">Mainz</option><option value="mannheim">Mannheim</option><option value="pfungstadt">Pfungstadt</option><option value="raunheim">Raunheim</option><option value="wiesbaden">Wiesbaden</option></select></label>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5E5A4C">Ausweichstand<span style="min-height: 36px; display: flex; align-items: center; font-size: 14px; color: #1F2A22">{{person.wish2}}</span></div>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: #1F2A22; cursor: pointer"><input type="checkbox" checked="{{person.flex}}" onChange="{{person.toggleFlex}}" style="width: 20px; height: 20px; accent-color: #1C6C2F"/>Flexibel, auch an anderen Ständen</label>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex: 1 1 380px">
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Einsatztage</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.n}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Am Wunschstand</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.w}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Reserve</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.res}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Wunschtage</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.wd}}</div></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; padding: 8px 12px; background: #FAFAF7; border: 1px solid #E9E7E0; border-radius: 8px"><strong style="font-size: 13px; color: #1F2A22">Planbogen:</strong><label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: #1F2A22; cursor: pointer"><input type="checkbox" checked="{{person.auf}}" onChange="{{person.setAuf}}" style="width: 20px; height: 20px; accent-color: #1C6C2F"/>Hilft beim Aufbau</label><label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: #1F2A22; cursor: pointer"><input type="checkbox" checked="{{person.ab}}" onChange="{{person.setAb}}" style="width: 20px; height: 20px; accent-color: #1C6C2F"/>Hilft beim Abbau</label><label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: #1F2A22; cursor: pointer"><input type="checkbox" checked="{{person.mv}}" onChange="{{person.setMv}}" style="width: 20px; height: 20px; accent-color: #1C6C2F"/>Vesper mittags</label><label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: #1F2A22; cursor: pointer"><input type="checkbox" checked="{{person.me}}" onChange="{{person.setMe}}" style="width: 20px; height: 20px; accent-color: #1C6C2F"/>Abendessen am Hof</label><span style="font-size: 13px; color: #5E5A4C">Auf-/Abbau-Termine: <strong style="color: #1F2A22">{{person.crewN}}</strong> · Essen Vesper / Abend: <strong style="color: #1F2A22">{{person.meals}}</strong></span></div>
+<div role="tablist" aria-label="Ansicht" style="display: flex; gap: 4px; border-bottom: 1px solid #E2E0D8; margin-bottom: -6px">
+<button type="button" role="tab" class="cc-btn" aria-selected="{{person.tabCal}}" onClick="{{person.showCal}}" style="{{person.calStyle}}">Kalender</button>
+<button type="button" role="tab" class="cc-btn" aria-selected="{{person.tabSum}}" onClick="{{person.showSum}}" style="{{person.sumStyle}}">Einsatzübersicht</button>
+<button type="button" role="tab" class="cc-btn" aria-selected="{{person.tabMat}}" onClick="{{person.showMat}}" style="{{person.matStyle}}">Matrix je Stand</button>
+</div>
+<sc-if value="{{person.tabCal}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 13px; color: #5E5A4C">Pro Tag: Der Knopf schaltet den Wunschtag an oder aus, die Auswahl teilt die Person fest ein oder stellt sie frei. „Automatisch“ überlässt den Tag der Planung. An Einsatztagen lassen sich Vesper und Abendessen einzeln an- und abwählen. Lila: Auf- und Abbau.</p>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; font-size: 12px; font-weight: 500; color: #5E5A4C; text-align: center"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: -10px">
+<sc-for list="{{person.cells}}" as="c" hint-placeholder-count="49">
+<div style="{{c.box}}">
+<sc-if value="{{c.shown}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 4px"><strong style="font-size: 13px; color: #1F2A22">{{c.date}}</strong><span style="font-size: 11px; color: #5E5A4C">{{c.need}}</span></div>
+</sc-if>
+<sc-if value="{{c.real}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="cc-chip" onClick="{{c.toggle}}" aria-pressed="{{c.can}}" aria-label="{{c.toggleLabel}}" style="{{c.wishStyle}}">{{c.wishText}}</button>
+<span style="{{c.chip}}">{{c.status}}</span>
+<select aria-label="{{c.selLabel}}" value="{{c.fix}}" onChange="{{c.setFix}}" style="width: 100%; min-height: 32px; border: 1px solid #D6D3CA; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 12px; color: #1F2A22; padding: 2px 4px"><option value="">Automatisch</option><option value="babenhausen">Babenhausen</option><option value="badschoenborn">Bad Schönborn</option><option value="bischofsheim">Bischofsheim</option><option value="bobenheim">Bobenheim</option><option value="bruchkoebel">Bruchköbel</option><option value="darmstadt">Darmstadt</option><option value="eltville">Eltville</option><option value="eschborn">Eschborn</option><option value="frankfurt">Frankfurt</option><option value="heidelberg">Heidelberg</option><option value="heppenheim">Heppenheim</option><option value="kronberg">Kronberg</option><option value="lampertheim">Lampertheim</option><option value="mainz">Mainz</option><option value="mannheim">Mannheim</option><option value="pfungstadt">Pfungstadt</option><option value="raunheim">Raunheim</option><option value="wiesbaden">Wiesbaden</option><option value="off">Frei stellen</option><option value="sick">Krank / Ausfall</option></select>
+</sc-if>
+<sc-for list="{{c.events}}" as="e" hint-placeholder-count="0"><span style="{{e.chip}}">{{e.text}}</span></sc-for>
+<sc-if value="{{c.works}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 4px"><button type="button" class="cc-chip" onClick="{{c.toggleV}}" aria-pressed="{{c.vOn}}" aria-label="{{c.vLabel}}" style="{{c.vStyle}}">Vesper</button><button type="button" class="cc-chip" onClick="{{c.toggleE}}" aria-pressed="{{c.eOn}}" aria-label="{{c.eLabel}}" style="{{c.eStyle}}">Abend</button></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{person.tabSum}}" hint-placeholder-val="{{ false }}">
+<div class="cc-print" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<div><div style="font-size: 11px; font-weight: 600; color: #5E5A4C">Einsatzübersicht Saison 2026 · Grundlage Abrechnung</div><h3 style="margin: 2px 0 0; font-family: 'Roboto Slab', serif; font-size: 20px; color: #1F2A22">{{person.name}}</h3><p style="margin: 2px 0 0; font-size: 13px; color: #5E5A4C">{{person.street}}, {{person.city}} · {{person.phone}}</p></div>
+<button type="button" class="cc-btn cc-noprint" onClick="{{person.print}}" style="align-self: flex-start; min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 0; background: #1C6C2F; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Übersicht drucken</button>
+</div>
+<table class="pl" style="border: 1px solid #E9E7E0; border-radius: 8px">
+<thead><tr><th scope="col" style="width: 15%">Datum</th><th scope="col" style="width: 20%">Einsatz</th><th scope="col" style="width: 17%">Rolle</th><th scope="col" style="width: 22%">Ort</th><th scope="col" style="width: 13%; text-align: right">Vesper</th><th scope="col" style="width: 13%; text-align: right">Abendessen</th></tr></thead>
+<tbody>
+<sc-for list="{{person.sumRows}}" as="r" hint-placeholder-count="12">
+<tr><th scope="row" style="font-weight: 500">{{r.date}}</th><td style="{{r.style}}">{{r.art}}</td><td>{{r.rolle}}</td><td>{{r.ort}}</td><td style="text-align: right">{{r.v}}</td><td style="text-align: right">{{r.e}}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row" style="border-top: 2px solid #15311B; color: #1F2A22">Summe</th><td style="border-top: 2px solid #15311B; font-weight: 600">{{person.sDays}} Einsatztage</td><td colspan="2" style="border-top: 2px solid #15311B; color: #5E5A4C">Standdienst: {{person.roleSplit}} · {{person.sCrew}} Auf-/Abbau</td><td style="border-top: 2px solid #15311B; text-align: right; font-weight: 600">{{person.sV}}</td><td style="border-top: 2px solid #15311B; text-align: right; font-weight: 600">{{person.sE}}</td></tr></tfoot>
+</table>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Standdienste</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.sSell}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Auf-/Abbau</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.sCrew}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Ausfalltage</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #7A1E12">{{person.sSick}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Vesper</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.sV}}</div></div>
+<div style="background: #F1F0EB; border-radius: 8px; padding: 8px 8px"><div style="font-size: 11px; color: #5E5A4C">Abendessen</div><div style="font-family: 'Roboto Slab', serif; font-size: 20px; font-weight: 600; color: #1F2A22">{{person.sE}}</div></div>
+</div>
+<p style="margin: 0; padding: 8px 12px; border-radius: 8px; background: #FAFAF7; border: 1px dashed #C8C4B8; font-size: 13px; line-height: 1.6; color: #5E5A4C"><strong style="color: #1F2A22">Abrechnung (Beispielsätze):</strong> {{person.roleSum}} + {{person.sCrew}} × {{person.crewRate}} Auf-/Abbau = <strong>{{person.pGross}}</strong> brutto. Abzug Essen: {{person.sV}} × {{person.vRate}} Vesper + {{person.sE}} × {{person.eRate}} Abendessen = {{person.pDed}}. <strong style="color: #1F2A22">Auszahlung vor Steuern: {{person.pNet}}</strong><br/>Beschäftigungsart und Pauschalversteuerung klären wir mit dem Steuerberater.</p>
+</div>
+</sc-if>
+<sc-if value="{{person.tabMat}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; color: #5E5A4C">Wie in der Excel: eine Zeile je Stand, an dem {{person.first}} arbeitet oder arbeiten möchte. Klick in eine leere Zelle teilt {{person.first}} an diesem Tag dort fest ein, Klick auf eine fest eingeteilte Zelle gibt den Tag an die Automatik zurück.</p>
+<div style="overflow-x: auto">
+<table class="hm" style="min-width: 1060px">
+<thead><tr><th scope="col" style="width: 13%; text-align: left; padding: 0 8px; font-size: 12px; color: #5E5A4C; font-weight: 500">Stand</th><sc-for list="{{person.matHead}}" as="d" hint-placeholder-count="34"><th scope="col" style="{{d.style}}"><span style="display: block">{{d.wd}}</span><span style="display: block; font-weight: 600">{{d.n}}</span></th></sc-for><th scope="col" style="width: 7%; font-size: 12px; color: #5E5A4C; font-weight: 500">Tage</th></tr></thead>
+<tbody>
+<sc-for list="{{person.matRows}}" as="r" hint-placeholder-count="4">
+<tr><th scope="row" style="{{r.style}}">{{r.name}} <span style="font-weight: 400; color: #5E5A4C">{{r.tag}}</span></th><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="34"><td style="{{c.td}}"><button type="button" class="cc-cell" onClick="{{c.click}}" disabled="{{c.closed}}" title="{{c.tip}}" aria-label="{{c.tip}}" style="{{c.style}}">{{c.txt}}<sc-if value="{{c.check}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align: -2px"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#1C6C2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></button></td></sc-for><td style="font-size: 12px; font-weight: 500; color: #1F2A22">{{r.tot}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<div class="cc-aushang">
+<sc-for list="{{aushang}}" as="a" hint-placeholder-count="0">
+<div class="cc-aushang-page">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #15311B; padding-bottom: 4px; margin-bottom: 8px">
+<div><div style="font-size: 9pt; font-weight: 600; color: #5E5A4C">Christbaum-Center · Einsatzplan Saison 2026</div><div style="font-family: 'Roboto Slab', serif; font-size: 20pt; font-weight: 600; color: #1F2A22">{{a.name}}</div></div>
+<div style="font-size: 8pt; text-align: right; color: #333">{{a.meta}}<br/>Ausgedruckt am {{a.printed}}</div>
+</div>
+<table style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 7pt">
+<thead><tr><th style="width: 16%; text-align: left; border: 1px solid #999; padding: 1px 4px">Person</th><sc-for list="{{a.head}}" as="d" hint-placeholder-count="34"><th style="{{d.style}}">{{d.wd}}<br/>{{d.n}}</th></sc-for><th style="width: 3.5%; border: 1px solid #999">Tage</th></tr></thead>
+<tbody>
+<sc-for list="{{a.rows}}" as="r" hint-placeholder-count="10"><tr><td style="text-align: left; border: 1px solid #999; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><strong>{{r.kz}}</strong> {{r.name}} <span style="color: #555">{{r.role}}</span></td><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="34"><td style="{{c.style}}">{{c.txt}}</td></sc-for><td style="border: 1px solid #999; text-align: center; font-weight: 600">{{r.days}}</td></tr></sc-for>
+</tbody>
+<tfoot><tr><th style="text-align: left; border: 1px solid #999; padding: 1px 4px">Besetzt / Bedarf</th><sc-for list="{{a.foot}}" as="d" hint-placeholder-count="34"><td style="{{d.style}}">{{d.txt}}</td></sc-for><td style="border: 1px solid #999"></td></tr></tfoot>
+</table>
+<div style="margin-top: 4px; font-size: 7pt; color: #333">Kürzel = eingeteilt, Farbe nach Rolle (dunkel Standleitung, mittel Verkauf, hell Helfer) · K = krank gemeldet · Änderungen bitte im Büro melden.</div>
+</div>
+</sc-for>
+</div>
+</div>
+</script>
+<script>
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const DC_EVENTS = { onClick: 'click', onMouseEnter: 'mouseenter', onMouseLeave: 'mouseleave', onFocus: 'focus', onBlur: 'blur', onChange: 'change' };
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o) {
+    const changed = Object.keys(o).some((k) => this.state[k] !== o[k]);
+    Object.assign(this.state, o);
+    if (changed) scheduleRender();
+  }
+}
+function look(scope, expr) {
+  expr = expr.trim();
+  if (expr === 'true') return true; if (expr === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(expr)) return +expr;
+  return expr.split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
+}
+const whole = (txt) => { const m = txt.match(/^\s*\{\{([^}]+)\}\}\s*$/); return m ? m[1] : null; };
+const interp = (txt, scope) => txt.replace(/\{\{([^}]+)\}\}/g, (_, e) => { const v = look(scope, e); return v == null ? '' : String(v); });
+function renderNode(node, scope, svg, out) {
+  if (node.nodeType === 3) { out.push(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.nodeName;
+  if (tag === 'helmet') return;
+  if (tag === 'sc-for') {
+    const list = look(scope, whole(node.getAttribute('list'))) || [], as = node.getAttribute('as');
+    list.forEach((item, i) => node.childNodes.forEach((c) => renderNode(c, { ...scope, [as]: item, $index: i }, svg, out)));
+    return;
+  }
+  if (tag === 'sc-if') {
+    if (look(scope, whole(node.getAttribute('value')))) node.childNodes.forEach((c) => renderNode(c, scope, svg, out));
+    return;
+  }
+  const isSvg = svg || tag === 'svg';
+  const el = isSvg ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
+  let value, checked;
+  for (const a of Array.from(node.attributes)) {
+    const name = a.name, w = whole(a.value);
+    if (name.startsWith('hint-')) continue;
+    if (DC_EVENTS[name]) { const fn = look(scope, w); if (fn) el.addEventListener(DC_EVENTS[name], fn); continue; }
+    const v = w !== null ? look(scope, w) : interp(a.value, scope);
+    if (name === 'value' && tag === 'select') { value = v; continue; }
+    if (name === 'checked') { checked = !!v; continue; }
+    if (v === false && !name.startsWith('aria-')) continue;
+    if (v == null) continue;
+    el.setAttribute(name, v === true && !name.startsWith('aria-') ? '' : String(v));
+  }
+  const kids = [];
+  node.childNodes.forEach((c) => renderNode(c, scope, isSvg, kids));
+  kids.forEach((k) => el.appendChild(k));
+  if (value !== undefined) el.value = value;
+  if (checked !== undefined) el.checked = checked;
+  out.push(el);
+}
+
+
+const HUB = { lat: 49.4806, lon: 9.2140 };
+const STANDS = [
+  { k: 'heidelberg', n: 'Heidelberg', lat: 49.371823, lon: 8.612420, d: 'weihnachtsbaum-heidelberg.de', a: 'Zwischen Heidelberg und Schwetzingen direkt an der B535 in Heidelberg Kurpfalzhof', f: '21. November', u: '24. Dezember', h: ['Mo–Mi 10:00–18:30', 'Do–Fr 10:00–18:30', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'mannheim', n: 'Mannheim', lat: 49.518595, lon: 8.513392, d: 'weihnachtsbaum-mannheim.de', a: 'An der Waldstraße / Ecke Lampertheimer Straße', f: '23. November', u: '24. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'badschoenborn', n: 'Bad Schönborn', lat: 49.19712, lon: 8.64527, d: 'weihnachtsbaum-bad-schönborn.de', a: 'Hauptstraße 117, 76669 Bad Schönborn', f: '28. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa–Fr 09:00–18:30', 'Sa 09:00–17:30', 'So 10:00–17:00'], note: 'Quelle widersprüchlich: „Sa–Fr“ prüfen' },
+  { k: 'darmstadt', n: 'Darmstadt', lat: 49.92375, lon: 8.65453, d: 'weihnachtsbaum-darmstadt.de', a: 'An der B3 Frankfurter Landstraße, Einfahrt Wixhausen – Hindemithstraße', f: '26. November', u: '24. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'pfungstadt', n: 'Pfungstadt', lat: 49.809938, lon: 8.614578, d: 'weihnachtsbaum-pfungstadt.de', a: 'An der Eberstädter Straße 171 in 64319 Pfungstadt', f: '27. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'raunheim', n: 'Raunheim', lat: 50.006786, lon: 8.434402, d: 'weihnachtsbaum-raunheim.de', a: 'An der Mainzer Straße, direkt neben der Einfahrt zum E-Center Haller', f: '27. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'frankfurt', n: 'Frankfurt', lat: 50.152955, lon: 8.714796, d: 'weihnachtsbaum-frankfurt.de', a: 'In der Friedberger Landstraße 520, 60398 Frankfurt am Main', f: '26. November', u: '24. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'eschborn', n: 'Eschborn', lat: 50.14472, lon: 8.580723, d: 'weihnachtsbaum-eschborn.de', a: 'In der Wolfslach in 65760 Eschborn', f: '27. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'kronberg', n: 'Kronberg', lat: 50.166006, lon: 8.534197, d: 'weihnachtsbaum-kronberg.de', a: 'An der Frankfurter Straße zwischen Kronberg und Schwalbach', f: '25. November', u: '24. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'wiesbaden', n: 'Wiesbaden', lat: 50.019101, lon: 8.290027, d: 'weihnachtsbaum-wiesbaden.de', a: 'Bei Kochs Hofladen, Kurt-Hebach-Straße 2, 55252 Wiesbaden', f: '4. Dezember', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:00', 'So 10:00–17:00'], dx: -8, dy: -7, side: 't' },
+  { k: 'mainz', n: 'Mainz', lat: 50.023215, lon: 8.2892, d: 'weihnachtsbaum-mainz.de', a: 'An der Boelckestraße 134 in 55252 Mainz-Kastel', f: '28. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'], dx: 8, dy: 7, side: 'b' },
+  { k: 'bischofsheim', n: 'Bischofsheim', lat: 49.977549, lon: 8.371767, d: 'weihnachtsbaum-bischofsheim.de', a: 'An der Darmstädter Straße / Lachenweg – direkt am Tannenhof', f: '25. November', u: '24. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'], side: 'b' },
+  { k: 'babenhausen', n: 'Babenhausen', lat: 49.959154, lon: 8.976563, d: 'weihnachtsbaum-babenhausen.de', a: 'In der Aschaffenburger Straße 110 in 64832 Babenhausen', f: '4. Dezember', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'bruchkoebel', n: 'Bruchköbel', lat: 50.180166, lon: 8.908749, d: 'weihnachtsbaum-bruchkoebel.de', a: 'In der Chattenstraße 2, 63486 Bruchköbel', f: '28. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'eltville', n: 'Eltville', lat: 50.022314, lon: 8.1086, d: 'weihnachtsbaum-eltville.de', a: 'In der Erbacher Straße 22 beim Rosenbad (Parkplatz P4)', f: '28. November', u: '23. Dezember', h: ['Mo–Fr 10:00–17:30', 'Sa 09:00–17:00', 'So 10:00–16:45'], side: 'b' },
+  { k: 'heppenheim', n: 'Heppenheim', lat: 49.64659, lon: 8.61825, d: 'weihnachtsbaum-heppenheim.de', a: 'In der Bürgermeister-Kunz-Straße 111 in 64646 Heppenheim', f: '28. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'lampertheim', n: 'Lampertheim', lat: 49.596652, lon: 8.494673, d: 'weihnachtsbaum-lampertheim.de', a: 'Direkt am Kreisel der Neuschloßstraße (L3110) Richtung Neuschloss', f: '27. November', u: '23. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'] },
+  { k: 'bobenheim', n: 'Bobenheim', lat: 49.575475, lon: 8.353523, d: 'weihnachtsbaum-bobenheim.de', a: 'An der Frankenthaler Straße / Ecke Theodor-Heuss-Straße in Bobenheim-Roxheim', f: '27. November', u: '24. Dezember', h: ['Mo–Fr 10:00–18:00', 'Sa 09:00–17:30', 'So 10:00–17:00'], side: 'l' }
+];
+const RHEIN = [[8.47,49.12],[8.43,49.32],[8.46,49.48],[8.40,49.58],[8.37,49.64],[8.45,49.72],[8.49,49.76],[8.40,49.84],[8.35,49.88],[8.30,49.97],[8.27,50.01],[8.20,50.03],[8.10,50.03],[8.0,50.0]];
+const MAIN = [[8.28,50.0],[8.41,50.0],[8.45,50.01],[8.53,50.06],[8.68,50.105],[8.77,50.10],[8.92,50.13],[8.97,50.04],[9.15,49.97],[9.25,49.90],[9.26,49.70],[9.35,49.74]];
+const NECKAR = [[8.46,49.50],[8.60,49.43],[8.69,49.41],[8.80,49.39],[8.90,49.45],[8.98,49.46],[9.06,49.40],[9.13,49.34],[9.15,49.25],[9.20,49.12]];
+const ODW = [[8.66,49.44],[8.68,49.60],[8.70,49.76],[8.84,49.86],[9.03,49.83],[9.20,49.75],[9.30,49.62],[9.32,49.48],[9.18,49.40],[9.02,49.43],[8.86,49.41]];
+const TOWNS = [['Worms',8.36,49.63],['Aschaffenburg',9.15,49.97],['Mosbach',9.15,49.35],['Buchen',9.32,49.52],['Hanau',8.92,50.13],['Speyer',8.43,49.32]];
+
+const px = (lon) => (lon - 8.0) * 0.646 * 800;
+const py = (lat) => (50.25 - lat) * 800;
+const pct = (v, total) => (v / total * 100).toFixed(2) + '%';
+const path = (pts, close) => pts.map((p, i) => (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ' ' + py(p[1]).toFixed(1)).join(' ') + (close ? ' Z' : '');
+function km(a, b) {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(s));
+}
+
+// --- Einsatzplanung (Mock-up): fiktives Personal, Bedarf je Stand, Verteilung nach Wünschen ---
+const BIG = { heidelberg: 10, mannheim: 8, frankfurt: 8, darmstadt: 7, mainz: 6, eschborn: 6 };
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const MONTH = { November: 10, Dezember: 11 };
+const toDate = (txt) => { const m = txt.match(/(\d+)\. (\w+)/); return Date.UTC(2026, MONTH[m[2]], +m[1]); };
+const DAYS = [];
+for (let t = Date.UTC(2026, 10, 21); t <= Date.UTC(2026, 11, 24); t += 864e5) DAYS.push(t);
+const WK = (i) => (i > 0 && new Date(DAYS[i]).getUTCDay() === 1 ? '; border-left: 3px solid #8C8676' : ''); // Wochentrenner vor jedem Montag
+const dayLabel = (t) => { const d = new Date(t); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '.'; };
+// Bedarf: großer Stand am Wochenende voll, unter der Woche 40 %; kleiner Stand immer 2; außerhalb der Saison 0
+function need(s, t) {
+  if (t < toDate(s.f) || t > toDate(s.u)) return 0;
+  const big = BIG[s.k], wd = new Date(t).getUTCDay();
+  if (!big) return 2;
+  return wd === 0 || wd === 6 ? big : Math.ceil(big * 0.4);
+}
+// Rollen sind fest: jede Person arbeitet nur in ihrer eigenen Rolle
+const ROLES = ['lead', 'sale', 'help'], ROLE_N = { lead: 'Standleitung', sale: 'Verkauf', help: 'Helfer' };
+// Bedarf je Rolle: großer Stand 1 Leitung, rund 30 % Helfer, Rest Verkauf; kleiner Stand 1 Verkauf + 1 Helfer
+function needRoles(s, t) {
+  const n = need(s, t);
+  if (!n) return { lead: 0, sale: 0, help: 0 };
+  if (!BIG[s.k]) return { lead: 0, sale: 1, help: 1 };
+  const help = n >= 6 ? Math.round(n * 0.3) : n >= 3 ? 1 : 0;
+  return { lead: 1, sale: n - 1 - help, help };
+}
+const roleText = (nr, cnt) => ROLES.filter((r) => nr[r]).map((r) => ROLE_N[r] + ' ' + cnt(r) + '/' + nr[r]).join(' · ');
+const PATTERNS = [
+  { t: 'Sa + So', d: [6, 0], w: 22 }, { t: 'Fr – So', d: [5, 6, 0], w: 10 }, { t: 'Do – So', d: [4, 5, 6, 0], w: 12 },
+  { t: 'Mo – Fr', d: [1, 2, 3, 4, 5], w: 20 }, { t: 'täglich', d: [0, 1, 2, 3, 4, 5, 6], w: 12 },
+  { t: 'Mo, Mi, Fr', d: [1, 3, 5], w: 12 }, { t: 'Di, Do, Sa', d: [2, 4, 6], w: 12 }
+];
+const FIRST = ['Anna', 'Ben', 'Clara', 'David', 'Elif', 'Felix', 'Greta', 'Hannes', 'Ida', 'Jonas', 'Kira', 'Lukas', 'Mara', 'Niklas', 'Olga', 'Paul', 'Rosa', 'Simon', 'Tara', 'Uwe', 'Vera', 'Wim', 'Yasmin', 'Zoe', 'Ali', 'Bettina', 'Carlo', 'Doris', 'Emil', 'Frieda', 'Georg', 'Helga', 'Ivan', 'Jana', 'Karl', 'Lea', 'Moritz', 'Nele', 'Oskar', 'Pia'];
+const LAST = ['Adler', 'Bauer', 'Claus', 'Dietz', 'Engel', 'Fuchs', 'Gärtner', 'Hahn', 'Imhof', 'Jung', 'Keller', 'Lang', 'Maier', 'Nagel', 'Ott', 'Pfeiffer', 'Quast', 'Roth', 'Seitz', 'Thiel', 'Ulrich', 'Vogt', 'Wagner', 'Zink', 'Brenner', 'Kraus', 'Lorenz', 'Sauer', 'Wolf', 'Haas', 'Huber', 'Kühn', 'Frank', 'Schmitt', 'Busch', 'Kern', 'Ritter', 'Stein', 'Winter', 'Graf'];
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+function pickW(r, items, wf) { let sum = 0; items.forEach((x) => { sum += wf(x); }); let v = r() * sum; for (const x of items) { v -= wf(x); if (v <= 0) return x; } return items[items.length - 1]; }
+const nearest = (k) => STANDS.filter((o) => o.k !== k).sort((a, b) => km(STANDS.find((x) => x.k === k), a) - km(STANDS.find((x) => x.k === k), b))[0].k;
+// Wohnort = Ort des ursprünglichen Wunschstands; Straßen erfunden, Rufnummern aus dem Block 030 23125 (für Filme und Beispiele reserviert)
+const HOME = { heidelberg: '69115 Heidelberg', mannheim: '68159 Mannheim', badschoenborn: '76669 Bad Schönborn', darmstadt: '64283 Darmstadt',
+  pfungstadt: '64319 Pfungstadt', raunheim: '65479 Raunheim', frankfurt: '60311 Frankfurt am Main', eschborn: '65760 Eschborn', kronberg: '61476 Kronberg',
+  wiesbaden: '65183 Wiesbaden', mainz: '55116 Mainz', bischofsheim: '65474 Bischofsheim', babenhausen: '64832 Babenhausen', bruchkoebel: '63486 Bruchköbel',
+  eltville: '65343 Eltville', heppenheim: '64646 Heppenheim', lampertheim: '68623 Lampertheim', bobenheim: '67240 Bobenheim-Roxheim' };
+const STREETS = ['Hauptstraße', 'Lindenweg', 'Bahnhofstraße', 'Gartenstraße', 'Schulstraße', 'Kirchgasse', 'Waldstraße', 'Mühlweg', 'Ringstraße', 'Am Sonnenhang', 'Bergstraße', 'Rosenweg'];
+const STAFF = (() => {
+  const r = rng(2026), out = [];
+  const bigKeys = Object.keys(BIG);
+  for (let i = 0; i < 92; i++) {
+    const lead = i < 12;
+    const wish = lead ? bigKeys[i % 6] : pickW(r, STANDS, (s) => (BIG[s.k] || 2) * (s.k === 'heidelberg' ? 1.5 : 1)).k;
+    const pat = lead ? PATTERNS[i < 6 ? 3 : 1] : pickW(r, PATTERNS, (p) => p.w);
+    out.push({ id: 'p' + i, name: FIRST[i % 40] + ' ' + LAST[(i * 7 + Math.floor(i / 40) * 13 + 3) % 40],
+      lead, role: lead ? 'lead' : 'sale', wish, wish2: nearest(wish), pat, flex: lead || r() < 0.35, driver: lead || (i * 37) % 100 < 22,
+      auf: lead || (i * 11) % 100 < 38, ab: lead || (i * 17) % 100 < 42, mv: (i * 23) % 100 < 70, me: (i * 29) % 100 < 45,
+      street: STREETS[(i * 5) % 12] + ' ' + (1 + (i * 13) % 58), city: HOME[wish], phone: '030 23125 ' + String(100 + i * 7).padStart(3, '0') });
+  }
+  // Verkauf/Helfer je Wunschstand im Verhältnis des Rollenbedarfs am Spitzentag (Sa 12.12.) verteilen
+  STANDS.forEach((s) => {
+    const nr = needRoles(s, Date.UTC(2026, 11, 12)), share = nr.sale + nr.help ? nr.help / (nr.sale + nr.help) : 0.5;
+    out.filter((p) => !p.lead && p.wish === s.k).forEach((p, j) => { p.role = Math.floor((j + 1) * share) > Math.floor(j * share) ? 'help' : 'sale'; });
+  });
+  // Kürzel wie in der Excel: Initialen, bei Doppelung zwei Buchstaben vom Vornamen, notfalls mit Ziffer
+  const used = {};
+  out.forEach((p) => {
+    const [f, l] = p.name.split(' ');
+    let kz = f[0] + l[0];
+    if (used[kz]) kz = f.slice(0, 2) + l[0];
+    for (let n = 2; used[kz]; n++) kz = f[0] + l[0] + n;
+    used[kz] = true; p.kz = kz;
+  });
+  return out;
+})();
+// Verteilung eines Tages: 1. Leitung für große Stände, 2. Wunschstand, 3. Ausweichstand, 4. Flexible in die größte Lücke, Rest Reserve
+function planDay(staff, t, di, fix, avail, lock) {
+  const wd = new Date(t).getUTCDay(), open = {}, by = {}, res = {};
+  const nr = {};
+  STANDS.forEach((s) => { open[s.k] = need(s, t); nr[s.k] = needRoles(s, t); by[s.k] = []; });
+  const free = (k) => open[k] - by[k].length;
+  const cnt = (k, r) => by[k].filter((q) => res[q.id].as === r).length;
+  // freier Platz nur in der eigenen Rolle
+  const hold = {}; // Stand mit Ausfall: Automatik füllt die Lücke nicht still auf, das Büro ergänzt selbst
+  const slot = (p, k) => (!hold[k] && nr[k][p.role] - cnt(k, p.role) > 0 ? p.role : null);
+  const put = (p, k, how) => { const as = slot(p, k) || p.role; by[k].push(p); res[p.id] = { k, how, as }; };
+  // 0. Manuelle Einteilung (verschoben, ergänzt, frei gestellt) geht vor
+  staff.forEach((p) => {
+    const f = fix[di + '|' + p.id];
+    if (f === 'off') res[p.id] = { k: null, how: 'frei' };
+    else if (f && f.startsWith('sick:')) { res[p.id] = { k: null, how: 'krank', from: f.slice(5) }; hold[f.slice(5)] = true; } // Ausfall: Tag gestrichen, Lücke bleibt sichtbar
+    else if (f) put(p, f, 'fix');
+  });
+  // Gesichert: beim Eingriff mit eingefroren, behält aber seine Einteilungsart
+  staff.forEach((p) => { const l = (lock || {})[di + '|' + p.id]; if (l && !res[p.id]) { put(p, l.k, l.how); res[p.id].locked = true; } });
+  const pool = staff.filter((p) => !res[p.id] && canWork(p, di, avail))
+    .sort((a, b) => (b.lead - a.lead) || (a.pat.d.length - b.pat.d.length));
+  Object.keys(BIG).forEach((k) => {
+    if (!open[k] || hold[k] || cnt(k, 'lead') >= nr[k].lead) return;
+    const l = pool.find((p) => p.lead && !res[p.id] && p.wish === k) || pool.find((p) => p.lead && !res[p.id] && p.wish2 === k)
+      || pool.find((p) => p.lead && !res[p.id] && p.flex && !open[p.wish]);
+    if (l) put(l, k, l.wish === k ? 'w1' : l.wish2 === k ? 'w2' : 'um');
+  });
+  pool.forEach((p) => { if (!res[p.id] && slot(p, p.wish)) put(p, p.wish, 'w1'); });
+  pool.forEach((p) => { if (!res[p.id] && slot(p, p.wish2)) put(p, p.wish2, 'w2'); });
+  pool.forEach((p) => {
+    if (res[p.id] || !p.flex) return;
+    const gaps = STANDS.filter((s) => slot(p, s.k)).sort((a, b) => free(b.k) - free(a.k));
+    if (gaps.length) put(p, gaps[0].k, 'um');
+  });
+  pool.forEach((p) => { if (!res[p.id]) res[p.id] = { k: null, how: 'res' }; });
+  const lead = {};
+  Object.keys(BIG).forEach((k) => { lead[k] = cnt(k, 'lead') > 0; });
+  return { open, by, res, lead, nr };
+}
+// Personenzeilen eines Stands: alle, die dort mindestens einmal arbeiten, krank sind oder ihn als Wunschstand haben; Rolle, dann erster Einsatztag
+const ROLE_COL = { lead: ['#15311B', '#FFFFFF'], sale: ['#2E7D43', '#FFFFFF'], help: ['#B9DBA9', '#15311B'] };
+const MAX_RUN = 6; // shortcut: angenommene Höchstzahl Tage am Stück, die echte Grenze klären Steuerberater und Arbeitsrecht
+// Je Tag: Einzeltag (davor und danach kein Einsatz, aber ein Nachbartag wäre frei verfügbar, also verlängerbar)
+// und Überlänge (Tag > MAX_RUN am Stück), über alle Stände gezählt
+function runMarks(p, plans) {
+  const w = plans.map((pl) => !!(pl.res[p.id] && pl.res[p.id].k)), free = plans.map((pl) => !!(pl.res[p.id] && pl.res[p.id].how === 'res'));
+  let run = 0;
+  return w.map((x, i) => { run = x ? run + 1 : 0; return { run, over: run > MAX_RUN, single: x && !w[i - 1] && !w[i + 1] && (free[i - 1] || free[i + 1]) }; });
+}
+const markStyle = (m) => (m.over ? '; border: 2px solid #D9381E' : '') + (m.single ? '; outline: 2px dotted #C98A00; outline-offset: -2px' : '');
+const markTip = (m) => (m.over ? ', Tag ' + m.run + ' am Stück (mehr als ' + MAX_RUN + ')' : '') + (m.single ? ', Einzeltag, Vor- oder Folgetag wäre frei' : '');
+function standPeople(s, staff, plans, nameOf, openDay, openPerson, fixHere) {
+  const at = (p, pl) => pl.res[p.id] && pl.res[p.id].k === s.k;
+  return staff.filter((p) => p.wish === s.k || plans.some((pl) => at(p, pl) || (pl.res[p.id] && pl.res[p.id].from === s.k)))
+    .map((p) => { const f = plans.findIndex((pl) => at(p, pl)); return { p, first: f < 0 ? 99 : f }; })
+    .sort((a, b) => (ROLES.indexOf(a.p.role) - ROLES.indexOf(b.p.role)) || (a.first - b.first) || a.p.name.localeCompare(b.p.name))
+    .map(({ p }) => {
+      let n = 0;
+      const mk = runMarks(p, plans);
+      const cells = plans.map((pl, i) => {
+        const r = pl.res[p.id], closed = !pl.open[s.k], day = dayLabel(DAYS[i]);
+        let bg = 'transparent', fg = '#8C8676', txt = '', what = 'kein Wunschtag', extra = '';
+        if (r && r.k === s.k) { n++; [bg, fg] = ROLE_COL[r.as]; txt = p.kz; what = 'hier als ' + ROLE_N[r.as] + markTip(mk[i]); extra = markStyle(mk[i]); }
+        else if (r && r.how === 'krank') { bg = '#7A1E12'; fg = '#FFFFFF'; txt = 'K'; what = 'krank'; }
+        else if (r && r.k) { fg = '#B5B0A3'; txt = '•'; what = 'arbeitet bei ' + nameOf[r.k]; } // nur ein leiser Punkt, der Stand steht im Tooltip
+        else if (r && r.how === 'res') { fg = '#1C6C2F'; txt = 'R'; what = 'frei verfügbar, Klick teilt hier ein'; extra = '; border: 1px dashed #1C6C2F'; }
+        else if (r && r.how === 'frei') what = 'frei gestellt';
+        const here = r && r.k === s.k;
+        return { txt, closed, here, sick: !!(r && r.how === 'krank' && r.from === s.k), as: here ? r.as : '', open: r && r.how === 'res' && !closed ? fixHere(i, p.id) : openDay(i), tip: p.name + ', ' + day + ': ' + what,
+          td: 'background: #FAFAF7; height: 22px' + WK(i),
+          style: 'display: block; width: 100%; height: 20px; padding: 0; border: 0; border-radius: 3px; font: inherit; font-size: 10px; font-weight: 600; background: ' + bg + '; color: ' + fg + extra + '; cursor: ' + (closed ? 'default' : 'pointer') };
+      });
+      return { kz: p.kz, name: p.name, role: ROLE_N[p.role], days: n, title: p.name + ', ' + ROLE_N[p.role] + ', Wunschstand ' + nameOf[p.wish], open: openPerson(p.id), cells, tot: n + ' T.' };
+    });
+}
+const ROLE_K = { lead: 'L', sale: 'V', help: 'H' };
+// Aushang eines Stands zum Drucken: nur Personen mit mindestens einem Einsatz, Kürzel je Tag, unten Besetzung/Bedarf
+const PRINT_COL = { lead: '#B5D3AA', sale: '#DCEBD5', help: '#F1F7EE' };
+function aushangOf(s, plans, people) {
+  const bd = '; border: 1px solid #999; text-align: center; padding: 1px 0';
+  const head = DAYS.map((t, i) => { const d = new Date(t); return { wd: WD[d.getUTCDay()], n: d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '.', style: 'font-weight: ' + ([0, 6].includes(d.getUTCDay()) ? '700' : '400') + bd + WK(i).replace('#8C8676', '#000000') }; });
+  const rows = people.filter((q) => q.days > 0).map((q) => ({ kz: q.kz, name: q.name, role: q.role, days: q.days,
+    cells: q.cells.map((c, i) => ({ txt: c.here ? q.kz : c.sick ? 'K' : '', style: 'font-weight: 600; background: ' + (c.closed ? '#E6E6E6' : c.here ? PRINT_COL[c.as] : '#FFFFFF') + bd + WK(i).replace('#8C8676', '#000000') })) }));
+  const foot = plans.map((pl, i) => { const n = pl.open[s.k], f = pl.by[s.k].length; return { txt: n ? f + '/' + n : '–', style: 'font-weight: 600; color: ' + (n && f < n ? '#B00000' : '#000000') + bd + WK(i).replace('#8C8676', '#000000') }; });
+  return { name: s.n, head, rows, foot, printed: new Date().toLocaleDateString('de-DE'), meta: rows.length + ' Personen im Plan · Saison ' + s.f + ' bis ' + s.u };
+}
+// Aufbau am Tag vor der Eröffnung, Abbau nach Weihnachten; Team: großer Stand 4, kleiner 2, davon mindestens 1 Fahrer
+const CREW = (k) => (BIG[k] ? 4 : 2);
+const EVENTS = STANDS.flatMap((s) => [
+  { k: s.k, typ: 'auf', t: toDate(s.f) - 864e5 },
+  { k: s.k, typ: 'ab', t: toDate(s.u) >= Date.UTC(2026, 11, 24) ? Date.UTC(2026, 11, 29) : Date.UTC(2026, 11, 28) }
+]);
+function planCrews(staff, plans) {
+  const busy = {}, byPerson = {}, standOf = {};
+  STANDS.forEach((s) => { standOf[s.k] = s; });
+  const events = EVENTS.slice().sort((a, b) => (a.t - b.t) || (CREW(b.k) - CREW(a.k))).map((ev) => {
+    const di = DAYS.indexOf(ev.t);
+    const score = (p) => (p.wish === ev.k ? 0 : p.wish2 === ev.k ? 1 : 2 + km(standOf[p.wish], standOf[ev.k]) / 10);
+    const cand = staff.filter((p) => p[ev.typ] && !busy[ev.t + '|' + p.id] && !(di >= 0 && plans[di].res[p.id] && (plans[di].res[p.id].k || plans[di].res[p.id].how === 'krank')))
+      .sort((a, b) => score(a) - score(b));
+    const team = [], drv = cand.find((p) => p.driver);
+    if (drv) team.push(drv);
+    cand.forEach((p) => { if (team.length < CREW(ev.k) && !team.includes(p)) team.push(p); });
+    team.forEach((p) => { busy[ev.t + '|' + p.id] = true; (byPerson[p.id] = byPerson[p.id] || []).push(ev); });
+    return { ...ev, team, size: CREW(ev.k), hasDriver: team.some((p) => p.driver) };
+  });
+  return { events, byPerson };
+}
+// Essen eines Einsatztags: Tageseintrag der Person, sonst ihre Vorgabe aus dem Planbogen
+const mealOf = (p, t, meal) => meal[t + '|' + p.id] || { v: p.mv, e: p.me };
+function workDays(p, plans, crews) {
+  const out = {};
+  DAYS.forEach((t, i) => { const r = plans[i].res[p.id]; if (r && r.k) out[t] = true; });
+  (crews.byPerson[p.id] || []).forEach((ev) => { out[ev.t] = true; });
+  return out;
+}
+// Abrechnung: Beispielsätze für die Vorführung, keine echten Zahlen
+const RATES0 = { lead: 140, sale: 110, help: 95, crew: 100, v: 6, e: 9 };
+const eur = (x) => x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+function payOf(p, plans, crews, meal, rates) {
+  const byRole = { lead: 0, sale: 0, help: 0 }; let sick = 0, v = 0, e = 0;
+  DAYS.forEach((t, i) => { const r = plans[i].res[p.id]; if (r && r.k) byRole[r.as]++; if (r && r.how === 'krank') sick++; });
+  const crew = (crews.byPerson[p.id] || []).length;
+  Object.keys(workDays(p, plans, crews)).forEach((t) => { const m = mealOf(p, +t, meal); v += m.v ? 1 : 0; e += m.e ? 1 : 0; });
+  const gross = ROLES.reduce((a, r) => a + byRole[r] * rates[r], 0) + crew * rates.crew, ded = v * rates.v + e * rates.e;
+  return { byRole, crew, sick, v, e, gross, ded, net: gross - ded };
+}
+// Lohnliste als CSV für Excel (Semikolon, Dezimalkomma)
+function payCsv(list) {
+  const f = (n) => n.toFixed(2).replace('.', ',');
+  const head = ['Name', 'Rolle', 'Tage Standleitung', 'Tage Verkauf', 'Tage Helfer', 'Tage Auf-/Abbau', 'Ausfalltage', 'Vesper', 'Abendessen', 'Brutto', 'Abzug Essen', 'Auszahlung vor Steuern'];
+  return [head.join(';')].concat(list.map(({ p, x }) => [p.name, ROLE_N[p.role], x.byRole.lead, x.byRole.sale, x.byRole.help, x.crew, x.sick, x.v, x.e, f(x.gross), f(x.ded), f(x.net)].join(';'))).join('\r\n');
+}
+const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const MONL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+// Wunschtag: Eintrag im Kalender der Person, sonst ihr Wochenmuster aus dem Planbogen
+function canWork(p, di, avail) { const a = avail[di + '|' + p.id]; return a === undefined ? p.pat.d.includes(new Date(DAYS[di]).getUTCDay()) : a; }
+const CHIP = { w1: ['Wunschstand', '#E3EFDF', '#15311B'], w2: ['Ausweichstand', '#EAF0DA', '#3D4A12'], um: ['Umgeplant', '#FBF3DD', '#6B4F0A'],
+  fix: ['Fest eingeplant', '#DCE7F5', '#1D3A5F'], krank: ['Krank / Ausfall', '#7A1E12', '#FFFFFF'], res: ['Reserve', '#F6E3DC', '#8A2B13'], frei: ['Frei gestellt', '#E9E7E0', '#4E4A3E'], off: ['Kein Wunschtag', '#F1EFEA', '#5E5A4C'] };
+const chipStyle = (c) => 'display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; background: ' + c[1] + '; color: ' + c[2];
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { hover: null, sel: {}, day: DAYS.indexOf(Date.UTC(2026, 11, 12)), wishes: {}, flex: {}, view: 'conf', fix: {}, avail: {}, lock: {}, pref: {}, meal: {}, dlg: null, rates: { ...RATES0 }, printing: 'order', appTab: 'plan', appSent: false, mOpen: { heidelberg: true }, open: { matrix: true, tag: true, auf: false, essen: false, plan: false, abr: false } }; }
+  renderVals() {
+    const hover = this.state.hover, sel = this.state.sel, st = this.state;
+    const editKey = JSON.stringify([st.wishes, st.flex, st.fix, st.avail, st.lock, st.pref]);
+    if (this._key !== editKey) {
+      const staff = STAFF.map((p) => {
+        const wish = st.wishes[p.id] || p.wish;
+        const q = { ...p, ...(st.pref[p.id] || {}), wish, wish2: wish === p.wish ? p.wish2 : nearest(wish), flex: p.id in st.flex ? st.flex[p.id] : p.flex };
+        q.lead = q.role === 'lead';
+        return q;
+      });
+      const plans = DAYS.map((t, i) => planDay(staff, t, i, st.fix, st.avail, st.lock));
+      this._key = editKey; this._staff = staff; this._plans = plans; this._crews = planCrews(staff, plans);
+    }
+    const staff = this._staff, plans = this._plans, plan = plans[st.day], dayName = dayLabel(DAYS[st.day]);
+    const nameOf = {}; STANDS.forEach((x) => { nameOf[x.k] = x.n; });
+    const hub = { x: px(HUB.lon), y: py(HUB.lat) };
+    hub.left = pct(hub.x, 700); hub.top = pct(hub.y, 905);
+    const list = STANDS.map((s) => {
+      const x = px(s.lon) + (s.dx || 0), y = py(s.lat) + (s.dy || 0), dist = km(HUB, s);
+      return { ...s, x, y, dist };
+    }).sort((a, b) => a.dist - b.dist);
+    const selCount = Object.keys(sel).filter((k) => sel[k]).length;
+    const stands = list.map((s) => {
+      const isHover = hover === s.k, isSel = !!sel[s.k];
+      const side = s.side || 'r';
+      const labelPos = side === 'l' ? 'right: 24px; top: 50%; transform: translateY(-50%);'
+        : side === 't' ? 'left: 50%; bottom: 22px; transform: translateX(-50%);'
+        : side === 'b' ? 'left: 50%; top: 22px; transform: translateX(-50%);'
+        : 'left: 24px; top: 50%; transform: translateY(-50%);';
+      return {
+        k: s.k, name: s.n, from: s.f, km: s.dist.toFixed(0), isSel,
+        cov: plan.open[s.k] ? plan.by[s.k].length + '/' + plan.open[s.k] : 'zu',
+        covStyle: 'font-weight: 600; color: ' + (!plan.open[s.k] ? '#6A6555' : plan.by[s.k].length < plan.open[s.k] ? '#A3361A' : '#1C6C2F') + ';',
+        aria: s.n + ', ' + s.dist.toFixed(0) + ' Kilometer Luftlinie zur Zentrale' + (isSel ? ', ausgewählt' : ''),
+        left: pct(s.x, 700), top: pct(s.y, 905),
+        pinStyle: 'display: block; border-radius: 50%; box-sizing: border-box; transition: transform .15s; '
+          + (isSel ? 'width: 18px; height: 18px; background: #E8B33A; border: 3px solid #15311B;' : 'width: 16px; height: 16px; background: #1C6C2F; border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px #1C6C2F;')
+          + (isHover ? ' transform: scale(1.35);' : ''),
+        labelStyle: 'position: absolute; ' + labelPos + ' white-space: nowrap; font-size: 12px; font-weight: ' + (isHover || isSel ? '700' : '500') + '; color: #1F2A22; background: rgba(246, 241, 228, 0.85); padding: 1px 4px; border-radius: 3px; pointer-events: none;',
+        rowStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 16px; border: 0; border-bottom: 1px solid #E9E7E0; font: inherit; color: inherit; cursor: pointer; background: '
+          + (isHover ? '#F1F0EB' : isSel ? '#FBF3DD' : '#FFFFFF') + ';',
+        dotStyle: 'flex: none; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; '
+          + (isSel ? 'background: #E8B33A; border: 2px solid #15311B;' : 'background: #1C6C2F; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #1C6C2F;'),
+        enter: () => this.setState({ hover: s.k }),
+        leave: () => this.setState({ hover: null }),
+        toggle: () => this.setState({ sel: { ...this.state.sel, [s.k]: !this.state.sel[s.k] } })
+      };
+    });
+    const act = list.find((s) => s.k === hover);
+    let active = {}, line = { x1: hub.x, y1: hub.y, x2: hub.x, y2: hub.y, op: 0 }, mid = {};
+    if (act) {
+      line = { x1: hub.x, y1: hub.y, x2: act.x, y2: act.y, op: 1 };
+      mid = { left: pct((hub.x + act.x) / 2, 700), top: pct((hub.y + act.y) / 2, 905) };
+      active = { name: act.n, approach: act.a, km: act.dist.toFixed(0), from: act.f, until: act.u, hours: act.h, domain: act.d,
+        hasNote: !!act.note, note: act.note || '',
+        need: plan.open[act.k], filled: plan.by[act.k].length,
+        covStyle: 'color: ' + (plan.by[act.k].length < plan.open[act.k] ? '#A3361A' : '#1C6C2F'),
+        names: plan.open[act.k] ? (plan.by[act.k].map((p) => p.name).join(', ') || 'Noch niemand eingeteilt') : 'An diesem Tag geschlossen',
+        leadText: BIG[act.k] ? (plan.lead[act.k] ? 'Standleitung ist eingeteilt' : (plan.open[act.k] ? 'Standleitung fehlt' : '')) : 'Kleiner Stand, keine eigene Leitung nötig', selHint: sel[act.k] ? 'Ausgewählt, Klick wählt ab' : 'Klick wählt für die Planung aus' };
+    }
+    const dists = list.map((s) => s.dist);
+    const pv = this.planningVals(staff, plans, plan, dayName, nameOf, sel), xv = this.extraVals(staff, plans, nameOf), yv = this.payVals(staff, plans);
+    return {
+      count: list.length,
+      minKm: Math.min(...dists).toFixed(0), maxKm: Math.max(...dists).toFixed(0),
+      avgKm: (dists.reduce((a, b) => a + b, 0) / dists.length).toFixed(0),
+      selText: selCount ? selCount + (selCount === 1 ? ' Stand' : ' Stände') + ' für die Planung ausgewählt' : 'Luftlinie zur Zentrale. Klicken wählt Stände für die Planung aus.',
+      stands, hub, line, mid, active, hasActive: !!act, noActive: !act,
+      ...pv,
+      ...this.dialogVals(staff, plans, nameOf),
+      ...xv,
+      ...yv,
+      ...this.accVals(pv, xv, yv),
+      odenwald: path(ODW, true), rhein: path(RHEIN), main: path(MAIN), neckar: path(NECKAR),
+      owLabel: { x: px(8.98), y: py(49.66) },
+      riverLabels: [{ t: 'Rhein', x: px(8.36), y: py(49.42) }, { t: 'Main', x: px(9.05), y: py(50.08) }, { t: 'Neckar', x: px(8.88), y: py(49.36) }],
+      towns: TOWNS.map((t) => ({ n: t[0], x: px(t[1]), y: py(t[2]), lx: px(t[1]) + 6, ly: py(t[2]) + 4 }))
+    };
+  }
+  planningVals(staff, plans, plan, dayName, nameOf, sel) {
+    const st = this.state;
+    let need = 0, filled = 0, w12 = 0, res = 0;
+    const season = {}, byId = {};
+    staff.forEach((p) => { byId[p.id] = p; });
+    this._season = season;
+    plans.forEach((pl) => {
+      STANDS.forEach((s) => { need += pl.open[s.k]; filled += pl.by[s.k].length; });
+      Object.keys(pl.res).forEach((id) => {
+        const r = pl.res[id], c = season[id] || (season[id] = { n: 0, w: 0 });
+        if (r.how === 'res') { res++; return; }
+        if (r.how === 'frei' || r.how === 'krank') return;
+        const pp = byId[id];
+        c.n++; if (r.k === pp.wish || r.k === pp.wish2) { c.w++; w12++; }
+      });
+    });
+    const days = DAYS.map((t, i) => {
+      const pl = plans[i];
+      let n = 0, f = 0; STANDS.forEach((s) => { n += pl.open[s.k]; f += pl.by[s.k].length; });
+      const q = n ? f / n : 1, on = i === st.day;
+      const bg = on ? '#15311B' : q >= 1 ? '#E3EFDF' : q >= 0.85 ? '#FBF3DD' : '#F6E3DC';
+      const fg = on ? '#FFFFFF' : q >= 1 ? '#15311B' : q >= 0.85 ? '#6B4F0A' : '#8A2B13';
+      return { label: dayLabel(t), pct: Math.round(q * 100) + ' %', on,
+        style: 'min-width: 64px; min-height: 44px; padding: 4px 8px; border-radius: 6px; border: 1px solid ' + (on ? '#15311B' : '#E2E0D8') + '; background: ' + bg + '; color: ' + fg + '; font: inherit; cursor: pointer; text-align: center',
+        pick: () => this.setState({ day: i }) };
+    });
+    let dn = 0, df = 0; STANDS.forEach((s) => { dn += plan.open[s.k]; df += plan.by[s.k].length; });
+    const avail = Object.keys(plan.res).length;
+    const dayRes = Object.values(plan.res).filter((r) => r.how === 'res').length;
+    const covRows = STANDS.slice().sort((a, b) => (plan.open[b.k] - plan.open[a.k]) || a.n.localeCompare(b.n)).map((s) => {
+      const n = plan.open[s.k], f = plan.by[s.k].length, gap = n - f, rc = (r) => plan.by[s.k].filter((q) => plan.res[q.id].as === r).length;
+      return { open: () => this.setState({ dlg: { t: 'slot', k: s.k, d: st.day } }), name: s.n, size: BIG[s.k] ? 'groß (' + BIG[s.k] + ')' : 'klein (2)', need: n, filled: f,
+        bar: 'display: block; height: 100%; width: ' + (n ? Math.round(f / n * 100) : 0) + '%; background: ' + (gap > 0 ? '#C2562F' : '#1C6C2F') + ';',
+        lead: !n ? '–' : roleText(plan.nr[s.k], rc),
+        leadStyle: 'font-size: 12px; ' + (n && ROLES.some((r) => rc(r) < plan.nr[s.k][r]) ? 'color: #A3361A; font-weight: 600' : 'color: #5E5A4C'),
+        res: !n ? 'geschlossen' : gap > 0 ? gap + ' fehlen' : gap < 0 ? (-gap) + ' zu viel' : 'gedeckt',
+        resStyle: !n ? 'color: #8C8676' : gap > 0 ? 'color: #A3361A; font-weight: 600' : 'color: #1C6C2F; font-weight: 500' };
+    });
+    const cellCol = (n, f) => !n ? ['#F1EFEA', '#8C8676'] : f >= n ? ['#CFE3C8', '#15311B'] : n - f === 1 ? ['#F3D9A0', '#4A3606'] : ['#D9774F', '#2B0E04'];
+    const mDays = DAYS.map((t, i) => {
+      const d = new Date(t), on = i === st.day, q = days[i].pct;
+      return { wd: WD[d.getUTCDay()], n: d.getUTCDate(), on, pct: q.replace(' %', ''), aria: dayLabel(t) + ' wählen, Deckung ' + q, th: 'width: 2.4%' + WK(i),
+        style: 'width: 100%; min-height: 36px; padding: 2px 0; border: 0; border-radius: 4px; font: inherit; font-size: 10px; line-height: 1.2; cursor: pointer; background: ' + (on ? '#15311B' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : ([0, 6].includes(d.getUTCDay()) ? '#15311B' : '#5E5A4C')),
+        footStyle: 'font-size: 10px; font-weight: 600; color: ' + (q === '100 %' ? '#1C6C2F' : '#A3361A') + (on ? '; box-shadow: inset 0 0 0 2px #15311B' : '') + WK(i),
+        pick: () => this.setState({ day: i }) };
+    });
+    const anyOpen = STANDS.some((s) => st.mOpen[s.k]), printing = st.printing === 'plan', aushang = [];
+    const mRows = STANDS.slice().sort((a, b) => ((BIG[b.k] || 2) - (BIG[a.k] || 2)) || a.n.localeCompare(b.n)).map((s) => {
+      let n = 0, f = 0;
+      const cells = plans.map((pl, i) => {
+        const cn = pl.open[s.k], cf = pl.by[s.k].length, c = cellCol(cn, cf);
+        n += cn; f += cf;
+        // Lücke: fehlende Rollen (L/V/H) und wie viele passende Leute an dem Tag in Reserve sind
+        const nr = pl.nr[s.k], miss = cn && cf < cn ? ROLES.filter((r) => nr[r] > pl.by[s.k].filter((q) => pl.res[q.id].as === r).length) : [];
+        const missTxt = miss.map((r) => (nr[r] - pl.by[s.k].filter((q) => pl.res[q.id].as === r).length) + ROLE_K[r]).join(' ');
+        const resN = miss.length ? staff.filter((q) => pl.res[q.id] && pl.res[q.id].how === 'res' && miss.includes(q.role) && (q.wish === s.k || q.wish2 === s.k || q.flex)).length : 0;
+        return { txt: miss.length ? missTxt : cn && cf < cn ? cn - cf : cn && cf > cn ? '+' + (cf - cn) : '', hint: miss.length ? resN + 'R' : '', closed: !cn, miss: missTxt, resN,
+          btn: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 100%; height: 26px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 10px; font-weight: 600; line-height: 1; cursor: ' + (cn ? 'pointer' : 'default'),
+          open: () => this.setState({ dlg: { t: 'slot', k: s.k, d: i }, day: i }),
+          tip: s.n + ', ' + dayLabel(DAYS[i]) + ': ' + (cn ? cf + ' von ' + cn + (miss.length ? ', es fehlt ' + miss.map((r) => (nr[r] - pl.by[s.k].filter((q) => pl.res[q.id].as === r).length) + ' ' + ROLE_N[r]).join(' und ') + ', ' + resN + ' passende in Reserve' : '') : 'geschlossen'),
+          style: 'background: ' + c[0] + '; color: ' + c[1] + '; font-weight: 600' + (i === st.day ? '; box-shadow: inset 0 0 0 2px #15311B' : '') + WK(i) };
+      });
+      const q = n ? f / n : 1;
+      const isOpen = !!st.mOpen[s.k];
+      const people = isOpen || (printing && (!anyOpen || isOpen)) ? standPeople(s, staff, plans, nameOf, (i) => () => this.setState({ dlg: { t: 'slot', k: s.k, d: i }, day: i }), (id) => () => this.setState({ dlg: { t: 'person', id }, ptab: 'mat' }), (i, pid) => () => this.fixDay(i, pid, s.k)) : [];
+      if (printing && (!anyOpen || isOpen)) aushang.push(aushangOf(s, plans, people));
+      return { open: isOpen, people, chev: 'vertical-align: -1px; margin-right: 4px; transition: transform .15s ease-out; transform: rotate(' + (isOpen ? '90' : '0') + 'deg)', toggleLabel: 'Personen bei ' + s.n + (isOpen ? ' ausblenden' : ' zeigen'),
+        toggle: () => this.setState({ mOpen: { ...this.state.mOpen, [s.k]: !isOpen } }), name: s.n, cells, tot: Math.round(q * 100) + ' %', totStyle: 'font-size: 12px; font-weight: 500; color: ' + (q >= 1 ? '#1C6C2F' : q >= 0.9 ? '#6B4F0A' : '#A3361A') };
+    });
+    const selKeys = Object.keys(sel).filter((k) => sel[k]);
+    const rows = staff.filter((p) => {
+      const r = plan.res[p.id];
+      if (selKeys.length) return selKeys.some((k) => p.wish === k || (r && r.k === k));
+      return st.view === 'all' || (r && (r.how === 'um' || r.how === 'res' || r.how === 'fix'));
+    });
+    const staffRows = rows.map((p) => {
+      const r = plan.res[p.id], how = r ? r.how : 'off', c = CHIP[how], s = season[p.id] || { n: 0, w: 0 };
+      return { name: p.name, role: ROLE_N[p.role], wish: p.wish, wish2: nameOf[p.wish2], pat: p.pat.t, flex: p.flex,
+        wishLabel: 'Wunschstand von ' + p.name, flexLabel: p.name + ' ist flexibel einsetzbar',
+        status: r && r.k ? nameOf[r.k] + ' · ' + c[0] : c[0], open: () => this.setState({ dlg: { t: 'person', id: p.id } }),
+        chip: chipStyle(c),
+        season: s.n + ' Tage, ' + s.w + ' nach Wunsch',
+        setWish: (e) => this.setState({ wishes: { ...this.state.wishes, [p.id]: e.target.value } }),
+        toggleFlex: () => this.setState({ flex: { ...this.state.flex, [p.id]: !p.flex } }) };
+    });
+    const btn = (on) => 'min-height: 40px; padding: 8px 12px; border-radius: 6px; border: 1px solid #1C6C2F; font: inherit; font-size: 13px; cursor: pointer; background: ' + (on ? '#1C6C2F' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#1C6C2F');
+    const isConf = st.view !== 'all' && !selKeys.length, isAll = st.view === 'all' && !selKeys.length;
+    return {
+      aushang, rootCls: printing && !st.dlg ? 'pp' : '', maxRun: MAX_RUN,
+      printPlanText: 'Einsatzplan drucken: ' + (anyOpen ? STANDS.filter((s) => st.mOpen[s.k]).map((s) => s.n).join(', ') : 'alle ' + STANDS.length + ' Stände'),
+      printPlan: () => { this.setState({ printing: 'plan', dlg: null }); setTimeout(() => window.print(), 120); },
+      mAll: () => { const anyOpen = STANDS.some((s) => st.mOpen[s.k]); const o = {}; if (!anyOpen) STANDS.forEach((s) => { o[s.k] = true; }); this.setState({ mOpen: o }); },
+      mAllText: STANDS.some((s) => st.mOpen[s.k]) ? 'Alle Personenzeilen ausblenden' : 'Personen bei allen Ständen zeigen',
+      dayName, days, mDays, mRows, covRows, staffRows, staffCount: staff.length,
+      kpi: { cov: (filled / need * 100).toFixed(1).replace('.', ',') + ' %', open: need - filled,
+        wish: Math.round(w12 / (filled || 1) * 100) + ' %', res },
+      dayText: df + ' von ' + dn + ' Stellen besetzt. ' + avail + ' Personen haben an diesem Tag Zeit, ' + dayRes + ' davon bleiben in Reserve.',
+      staffText: selKeys.length ? rows.length + ' Personen mit Wunsch oder Einsatz an den auf der Karte ausgewählten Ständen'
+        : isConf ? rows.length + ' Personen sind am ' + dayName + ' umgeplant, fest eingeplant oder in Reserve. Klick auf einen Namen öffnet die Personenkarte. Klick auf Stände in der Karte filtert nach Stand.'
+        : 'Alle ' + rows.length + ' Planbögen. Klick auf Stände in der Karte filtert nach Stand.',
+      isConf, isAll, confStyle: btn(isConf), allStyle: btn(isAll),
+      showConf: () => this.setState({ view: 'conf', sel: {} }), showAll: () => this.setState({ view: 'all', sel: {} }),
+      hasEdits: Object.keys(st.wishes).length + Object.keys(st.flex).length + Object.keys(st.fix).length + Object.keys(st.avail).length + Object.keys(st.lock).length + Object.keys(st.pref).length + Object.keys(st.meal).length > 0,
+      resetEdits: () => this.setState({ wishes: {}, flex: {}, fix: {}, avail: {}, lock: {}, pref: {}, meal: {}, appSent: false })
+    };
+  }
+  payVals(staff, plans) {
+    const st = this.state, rt = st.rates, crews = this._crews;
+    const list = staff.slice().sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ p, x: payOf(p, plans, crews, st.meal, rt) })).filter(({ x }) => x.gross > 0 || x.sick);
+    let G = 0, D = 0;
+    const payRows = list.map(({ p, x }) => { G += x.gross; D += x.ded;
+      return { name: p.name, open: () => this.setState({ dlg: { t: 'person', id: p.id } }), role: ROLE_N[p.role],
+        dienste: ROLES.filter((r) => x.byRole[r]).map((r) => x.byRole[r] + ' ' + ROLE_N[r]).join(', ') || '–', crew: x.crew || '–', sick: x.sick || '–',
+        meals: x.v + ' / ' + x.e, gross: eur(x.gross), ded: x.ded ? '− ' + eur(x.ded) : '–', net: eur(x.net) }; });
+    const rateFields = [['lead', 'Standleitung je Tag'], ['sale', 'Verkauf je Tag'], ['help', 'Helfer je Tag'], ['crew', 'Auf-/Abbau je Tag'], ['v', 'Vesper'], ['e', 'Abendessen']].map(([k, label]) => ({
+      label, val: rt[k], aria: label + ' in Euro',
+      set: (ev) => { const n = parseFloat(String(ev.target.value).replace(',', '.')); if (!isNaN(n) && n >= 0) this.setState({ rates: { ...this.state.rates, [k]: n } }); } }));
+    const exportCsv = () => {
+      const blob = new Blob(['\ufeff' + payCsv(list)], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'Lohnliste-Saison-2026.csv'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    return { payRows, payCount: list.length, payGross: eur(G), payDed: '− ' + eur(D), payNet: eur(G - D), rateFields, exportCsv,
+      printPay: () => { this.setState({ printing: 'pay' }); setTimeout(() => window.print(), 80); },
+      payCls: !st.dlg && st.printing === 'pay' ? 'cc-print' : '', resetRates: () => this.setState({ rates: { ...RATES0 } }) };
+  }
+  accVals(pv, xv, yv) {
+    const op = this.state.open;
+    const SECS = [['matrix', 'Saisonübersicht', 'Deckung ' + pv.kpi.cov + ' über die ganze Saison'], ['tag', 'Besetzung des Tages', pv.dayText],
+      ['auf', 'Aufbau und Abbau', xv.crewText], ['essen', 'Verpflegung', 'Woche ' + xv.orderWeek + ': ' + xv.orderV + ' Vesper, ' + xv.orderE + ' Abendessen'],
+      ['plan', 'Planbögen', pv.staffCount + ' Personen, Wünsche und Flexibilität bearbeiten'], ['abr', 'Abrechnung', yv.payCount + ' Personen · Auszahlung ' + yv.payNet + ' (Beispielsätze)'],
+      ['karte', 'Standortkarte', STANDS.length + ' Stände und ihre Entfernung zur Zentrale; Klick auf einen Stand filtert die Planbögen']];
+    const set = (patch) => this.setState({ open: { ...this.state.open, ...patch } });
+    const acc = {}, navItems = [];
+    SECS.forEach(([k, label, sum]) => {
+      const on = !!op[k];
+      acc[k] = { open: on, sum, verb: on ? 'Zuklappen' : 'Aufklappen', toggle: () => set({ [k]: !on }),
+        chev: 'flex: none; transition: transform .15s; transform: rotate(' + (on ? '180' : '0') + 'deg)',
+        style: 'display: flex; align-items: center; gap: 16px; width: 100%; min-height: 52px; padding: 8px 16px; border-radius: 10px; border: 1px solid ' + (on ? '#C8C4B8' : '#E2E0D8') + '; background: ' + (on ? '#E9E7E0' : '#FFFFFF') + '; font: inherit; cursor: pointer; text-align: left' };
+      navItems.push({ label, go: () => { set({ [k]: true }); setTimeout(() => { const el = document.getElementById('sec-' + k); if (el) el.scrollIntoView({ block: 'start' }); }, 60); } });
+    });
+    const all = (v) => () => this.setState({ open: { matrix: v, tag: v, auf: v, essen: v, plan: v, abr: v, karte: v } });
+    const demo = STAFF.find((p) => p.role === 'sale' && p.wish === 'heidelberg') || STAFF[0];
+    return { acc, navItems, openAll: all(true), closeAll: all(false), openApp: () => this.setState({ dlg: { t: 'app', id: demo.id }, appTab: 'plan', appSent: false }) };
+  }
+  extraVals(staff, plans, nameOf) {
+    const st = this.state, crews = this._crews, openP = (id) => () => this.setState({ dlg: { t: 'person', id } });
+    const fmt = (t) => { const d = new Date(t); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '.'; };
+    const evOf = (k, typ) => crews.events.find((e) => e.k === k && e.typ === typ);
+    const teamVals = (ev) => ({ date: fmt(ev.t), count: ev.team.length + ' / ' + ev.size,
+      names: ev.team.map((p) => ({ name: p.name + (p.driver ? ' (Fahrer)' : ''), open: openP(p.id) })),
+      warn: ev.team.length < ev.size ? (ev.size - ev.team.length) + ' fehlen' + (ev.hasDriver ? '' : ', kein Fahrer') : ev.hasDriver ? '' : 'kein Fahrer',
+      cntStyle: 'font-weight: 600; color: ' + (ev.team.length < ev.size || !ev.hasDriver ? '#A3361A' : '#1C6C2F') });
+    const crewRows = STANDS.slice().sort((a, b) => (toDate(a.f) - toDate(b.f)) || a.n.localeCompare(b.n))
+      .map((s) => ({ name: s.n, auf: teamVals(evOf(s.k, 'auf')), ab: teamVals(evOf(s.k, 'ab')) }));
+    const evAll = crews.events, okCnt = evAll.filter((e) => e.team.length >= e.size && e.hasDriver).length;
+    // Essen je Tag über alle Personen
+    const wd = {}; staff.forEach((p) => { wd[p.id] = workDays(p, plans, crews); });
+    const countDay = (t) => { let v = 0, e = 0; staff.forEach((p) => { if (wd[p.id][t]) { const m = mealOf(p, t, st.meal); v += m.v ? 1 : 0; e += m.e ? 1 : 0; } }); return { v, e }; };
+    const sel = new Date(DAYS[st.day]), mon = DAYS[st.day] - ((sel.getUTCDay() + 6) % 7) * 864e5;
+    let sv = 0, se = 0;
+    const orderRows = [0, 1, 2, 3, 4, 5, 6].map((i) => { const t = mon + i * 864e5, c = countDay(t); sv += c.v; se += c.e; return { day: fmt(t), v: c.v || '–', e: c.e || '–' }; });
+    const allT = {}; EVENTS.forEach((e) => { allT[e.t] = 1; }); DAYS.forEach((t) => { allT[t] = 1; });
+    let tv = 0, te = 0; Object.keys(allT).forEach((t) => { const c = countDay(+t); tv += c.v; te += c.e; });
+    return {
+      crewRows, crewText: okCnt + ' von ' + evAll.length + ' Auf- und Abbau-Terminen sind voll besetzt und haben einen Fahrer.',
+      orderWeek: fmt(mon) + ' bis ' + fmt(mon + 6 * 864e5), orderRows, orderV: sv, orderE: se,
+      mealSeason: tv + ' Vesper und ' + te + ' Abendessen über die ganze Saison, Auf- und Abbau eingerechnet.',
+      printOrder: () => { this.setState({ printing: 'order' }); setTimeout(() => window.print(), 80); }, orderCls: !st.dlg && st.printing === 'order' ? 'cc-print' : ''
+    };
+  }
+  // Person an einem Tag fest einteilen (Stand), frei stellen ('off'), krank melden ('sick:<stand>') oder zurück an die Automatik ('')
+  fixDay(d, pid, v) {
+    const plans = this._plans;
+    if (v && v !== 'off' && !v.startsWith('sick:') && !plans[d].open[v]) return; // geschlossener Stand: nichts tun
+    const f = { ...this.state.fix }, lk = { ...this.state.lock }, key = d + '|' + pid, cur = plans[d].res[pid];
+    // Übrige Besetzung der beteiligten Stände sichern, damit die Automatik niemanden still verschiebt
+    if (v) [v, cur && cur.k].forEach((k) => {
+      if (k && plans[d].by[k]) plans[d].by[k].forEach((q) => { const qk = d + '|' + q.id, r = plans[d].res[q.id]; if (q.id !== pid && !f[qk] && !lk[qk]) lk[qk] = { k, how: r.how }; });
+    });
+    delete lk[key];
+    if (v) f[key] = v; else delete f[key];
+    this.setState({ fix: f, lock: lk });
+  }
+  dialogVals(staff, plans, nameOf) {
+    const st = this.state, dl = st.dlg;
+    const out = { dlgSlot: false, dlgPerson: false, dlgApp: false, app: { items: [], days: [] }, slot: {}, person: {}, closeDlg: () => this.setState({ dlg: null }) };
+    if (!dl) return out;
+    const setFix = (d, pid, v) => this.fixDay(d, pid, v);
+    const openP = (id) => () => this.setState({ dlg: { t: 'person', id } });
+    if (dl.t === 'slot') {
+      const d = dl.d, k = dl.k, pl = plans[d], here = pl.by[k], n = pl.open[k];
+      const members = here.slice().sort((a, b) => ROLES.indexOf(pl.res[a.id].as) - ROLES.indexOf(pl.res[b.id].as)).map((p) => {
+        const how = pl.res[p.id].how;
+        const as = pl.res[p.id].as;
+        return { phone: p.phone, tel: 'tel:' + p.phone.replace(/ /g, ''), name: p.name, role: ROLE_N[as], driver: p.driver ? 'ja' : '–', how: CHIP[how][0], chip: chipStyle(CHIP[how]),
+          val: k, label: 'Einteilung von ' + p.name + ' ändern', move: (e) => setFix(d, p.id, e.target.value),
+          sick: () => setFix(d, p.id, 'sick:' + k), sickLabel: p.name + ' am ' + dayLabel(DAYS[d]) + ' als krank oder ausgefallen melden',
+          isFix: how === 'fix', locked: !!pl.res[p.id].locked, auto: () => setFix(d, p.id, ''), open: openP(p.id) };
+      });
+      const gap = (r) => (pl.nr[k][r] > here.filter((q) => pl.res[q.id].as === r).length ? 1 : 0);
+      const cand = staff.filter((p) => !here.includes(p)).map((p) => {
+        const r = pl.res[p.id], fits = p.wish === k || p.wish2 === k;
+        const rank = r && r.how === 'res' ? 0 : r && r.k && fits ? 1 : !r && p.wish === k ? 2 : 9;
+        return { p, r, rank };
+      }).filter((x) => x.rank < 9).sort((a, b) => (gap(b.p.role) - gap(a.p.role)) || (a.rank - b.rank) || a.p.name.localeCompare(b.p.name)).slice(0, 12).map(({ p, r }) => {
+        const how = r ? (r.k ? r.how : r.how) : 'off';
+        return { phone: p.phone, tel: 'tel:' + p.phone.replace(/ /g, ''), name: p.name, role: ROLE_N[p.role], wish: nameOf[p.wish], driver: p.driver ? 'ja' : '–', open: openP(p.id),
+          now: r && r.k ? 'bei ' + nameOf[r.k] : CHIP[how][0], chip: chipStyle(CHIP[how]),
+          label: p.name + ' bei ' + nameOf[k] + ' ergänzen', add: () => setFix(d, p.id, k) };
+      });
+      const sickList = staff.filter((p) => pl.res[p.id] && pl.res[p.id].how === 'krank' && pl.res[p.id].from === k).map((p) => ({
+        name: p.name, phone: p.phone, tel: 'tel:' + p.phone.replace(/ /g, ''), open: openP(p.id), undo: () => setFix(d, p.id, k) }));
+      const go = (nd) => () => this.setState({ dlg: { t: 'slot', k, d: nd }, day: nd });
+      out.dlgSlot = true;
+      out.slot = { title: nameOf[k] + ' · ' + dayLabel(DAYS[d]), need: n, filled: here.length, closed: !n, isOpen: !!n,
+        covStyle: 'color: ' + (here.length < n ? '#F4A582' : '#B9E3A8'),
+        lead: n ? roleText(pl.nr[k], (r) => here.filter((q) => pl.res[q.id].as === r).length) : 'geschlossen',
+        members, noMembers: !members.length && !!n, cand, sickList, hasSick: sickList.length > 0,
+        prev: go(Math.max(0, d - 1)), next: go(Math.min(DAYS.length - 1, d + 1)), noPrev: d === 0, noNext: d === DAYS.length - 1 };
+      return out;
+    }
+    const p = staff.find((x) => x.id === dl.id);
+    let res = 0, wdays = 0;
+    const cells = [];
+    const crews = this._crews, myEv = crews.byPerson[p.id] || [], works = workDays(p, plans, crews);
+    const setPref = (key) => () => this.setState({ pref: { ...this.state.pref, [p.id]: { ...(this.state.pref[p.id] || {}), [key]: !p[key] } } });
+    let mv = 0, me = 0;
+    for (let t = Date.UTC(2026, 10, 16); t <= Date.UTC(2027, 0, 3); t += 864e5) {
+      const di = DAYS.indexOf(t), dt = new Date(t), evs = myEv.filter((e) => e.t === t);
+      const shown = di >= 0 || EVENTS.some((e) => e.t === t);
+      const base = { shown, real: false, works: !!works[t], date: dt.getUTCDate() + '.' + (dt.getUTCMonth() + 1) + '.', need: '',
+        events: evs.map((e) => ({ text: (e.typ === 'auf' ? 'Aufbau ' : 'Abbau ') + nameOf[e.k], chip: chipStyle(['', '#E7DDF3', '#3F2463']) + '; overflow: hidden; text-overflow: ellipsis' })) };
+      if (works[t]) {
+        const m = mealOf(p, t, st.meal), key = t + '|' + p.id;
+        mv += m.v ? 1 : 0; me += m.e ? 1 : 0;
+        const mb = (on) => 'flex: 1 1 0; min-width: 0; min-height: 30px; border-radius: 6px; font: inherit; font-size: 11px; font-weight: 500; cursor: pointer; border: 1px solid ' + (on ? '#8A6A12' : '#D6D3CA') + '; background: ' + (on ? '#F3D9A0' : '#FFFFFF') + '; color: ' + (on ? '#4A3606' : '#5E5A4C');
+        Object.assign(base, { vOn: m.v, eOn: m.e, vStyle: mb(m.v), eStyle: mb(m.e), vLabel: 'Vesper am ' + dayLabel(t), eLabel: 'Abendessen am ' + dayLabel(t),
+          toggleV: () => this.setState({ meal: { ...this.state.meal, [key]: { ...m, v: !m.v } } }),
+          toggleE: () => this.setState({ meal: { ...this.state.meal, [key]: { ...m, e: !m.e } } }) });
+      }
+      if (!shown) { cells.push({ ...base, box: 'min-height: 40px' }); continue; }
+      if (di < 0) { cells.push({ ...base, box: 'display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 8px; min-width: 0; border: 1px dashed #C8C4B8; background: #FAFAF7' }); continue; }
+      const r = plans[di].res[p.id], can = canWork(p, di, st.avail), how = r ? r.how : 'off';
+      if (how === 'res') res++;
+      if (can) wdays++;
+      let open = 0; STANDS.forEach((s) => { open += plans[di].open[s.k] ? 1 : 0; });
+      cells.push({ ...base, real: true, need: open + (open === 1 ? ' Stand offen' : ' Stände offen'), can,
+        box: 'display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 8px; min-width: 0; border: 1px solid ' + (r && r.k ? '#9CC48E' : '#E2E0D8') + '; background: ' + (can ? '#FFFFFF' : '#F5F4F0'),
+        wishText: can ? 'Wunschtag' : 'kein Wunsch', toggleLabel: 'Wunschtag ' + dayLabel(t) + (can ? ' abwählen' : ' anwählen'),
+        wishStyle: 'min-height: 32px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid ' + (can ? '#1C6C2F' : '#C8C4B8') + '; background: ' + (can ? '#1C6C2F' : '#FFFFFF') + '; color: ' + (can ? '#FFFFFF' : '#5E5A4C'),
+        status: r && r.k ? nameOf[r.k] : CHIP[how][0], chip: chipStyle(CHIP[how]) + '; overflow: hidden; text-overflow: ellipsis',
+        fix: (st.fix[di + '|' + p.id] || '').startsWith('sick:') ? 'sick' : st.fix[di + '|' + p.id] || '', selLabel: 'Einteilung am ' + dayLabel(t),
+        toggle: () => this.setState({ avail: { ...this.state.avail, [di + '|' + p.id]: !can } }),
+        setFix: (e) => setFix(di, p.id, e.target.value === 'sick' ? 'sick:' + ((r && (r.k || r.from)) || p.wish) : e.target.value) });
+    }
+    const s = this._season[p.id] || { n: 0, w: 0 };
+    const fmtD = (t) => { const d = new Date(t); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '.'; };
+    const sumRows = [], byRole = {}; let sSell = 0, sCrew = 0, sSick = 0, sV = 0, sE = 0;
+    for (let t = Date.UTC(2026, 10, 16); t <= Date.UTC(2027, 0, 3); t += 864e5) {
+      const di = DAYS.indexOf(t), r = di >= 0 ? plans[di].res[p.id] : null, m = works[t] ? mealOf(p, t, st.meal) : null;
+      const add = (art, ort, style, rolle) => sumRows.push({ date: fmtD(t), art, ort, style, rolle, v: m && m.v ? '1' : '', e: m && m.e ? '1' : '' });
+      if (r && r.k) { sSell++; byRole[r.as] = (byRole[r.as] || 0) + 1; add('Standdienst', nameOf[r.k], '', ROLE_N[r.as]); }
+      if (r && r.how === 'krank') { sSick++; add('Krank / Ausfall', nameOf[r.from], 'color: #7A1E12; font-weight: 600', '–'); }
+      myEv.filter((e) => e.t === t).forEach((e) => { sCrew++; add(e.typ === 'auf' ? 'Aufbau' : 'Abbau', nameOf[e.k], 'color: #3F2463', 'Auf-/Abbau'); });
+      if (m) { sV += m.v ? 1 : 0; sE += m.e ? 1 : 0; }
+    }
+    sumRows.forEach((row, i) => { if (i > 0 && sumRows[i - 1].date === row.date) { row.v = ''; row.e = ''; } }); // Essen nur einmal pro Tag
+    const tab = st.ptab || 'cal', tabBtn = (on) => 'min-height: 40px; padding: 8px 16px; border-radius: 6px 6px 0 0; border: 1px solid #E2E0D8; border-bottom: 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; background: ' + (on ? '#FFFFFF' : '#F1F0EB') + '; color: ' + (on ? '#15311B' : '#5E5A4C');
+    const pay = payOf(p, plans, crews, st.meal, st.rates);
+    // Matrix je Stand: Wunschtage, je Stand eine Zeile (Wunsch, Ausweich, tatsächlich), dann nicht eingeplante Tage
+    const matHead = DAYS.map((t, i) => { const d = new Date(t), we = [0, 6].includes(d.getUTCDay());
+      return { wd: WD[d.getUTCDay()], n: d.getUTCDate(), style: 'width: 2.5%; font-size: 10px; line-height: 1.2; color: ' + (we ? '#15311B' : '#5E5A4C') + (i === st.day ? '; background: #15311B; color: #FFFFFF; border-radius: 4px' : '') + WK(i) }; });
+    const keys = [p.wish, p.wish2];
+    plans.forEach((pl) => { const r = pl.res[p.id], k = r && (r.k || r.from); if (k && !keys.includes(k)) keys.push(k); });
+    const mcell = (o) => ({ closed: false, click: null, check: false, td: '', txt: '', tip: '', ...o,
+      style: 'display: block; width: 100%; height: 24px; padding: 0; border: 0; border-radius: 3px; font: inherit; font-size: 10px; font-weight: 600; cursor: ' + (o.closed || !o.click ? 'default' : 'pointer') + '; background: ' + (o.bg || 'transparent') + '; color: ' + (o.fg || '#8C8676') + (o.extra || '') });
+    let wishRow_n = 0;
+    const pmk = runMarks(p, plans);
+    const wishRow = { name: 'Wunschtag', tag: '', style: 'font-size: 12px; color: #5E5A4C', tot: 0, cells: DAYS.map((t, di) => {
+      const can = canWork(p, di, st.avail); if (can) wishRow_n++;
+      return mcell(can ? { txt: '', check: true, bg: '#E3EFDF', fg: '#1C6C2F', tip: dayLabel(t) + ': Wunschtag' } : { tip: dayLabel(t) + ': kein Wunschtag' }); }) };
+    const matRows = [wishRow].concat(keys.map((k, ki) => {
+      let n = 0;
+      const cells = DAYS.map((t, di) => {
+        const pl = plans[di], r = pl.res[p.id], fixed = (st.fix[di + '|' + p.id] || '') === k, day = dayLabel(t) + ', ' + nameOf[k];
+        if (!pl.open[k]) return mcell({ closed: true, bg: '#F1EFEA', tip: day + ': geschlossen' });
+        if (r && r.k === k) { n++; const c = ROLE_COL[r.as];
+          return mcell({ txt: p.kz, bg: c[0], fg: c[1], extra: (fixed ? '; box-shadow: inset 0 0 0 2px #E8B33A' : '') + markStyle(pmk[di]), tip: day + ': eingesetzt als ' + ROLE_N[r.as] + markTip(pmk[di]) + (fixed ? ', fest eingeteilt (Klick: zurück an die Automatik)' : ''), click: fixed ? () => setFix(di, p.id, '') : null }); }
+        if (r && r.how === 'krank' && r.from === k) return mcell({ txt: 'K', bg: '#7A1E12', fg: '#FFFFFF', tip: day + ': krank (Klick: wieder gesund)', click: () => setFix(di, p.id, k) });
+        return mcell({ txt: '', tip: day + ': Klick teilt ' + p.name + ' hier fest ein', click: () => setFix(di, p.id, k) });
+      });
+      return { name: nameOf[k], tag: ki === 0 ? 'Wunsch' : ki === 1 ? 'Ausweich' : '', tot: n, cells, style: 'font-size: 12px; font-weight: 500; color: #1F2A22' };
+    }), [{ name: 'Nicht eingeplant', tag: '', style: 'font-size: 12px; color: #5E5A4C', tot: 0, cells: DAYS.map((t, di) => {
+      const r = plans[di].res[p.id];
+      return r && r.how === 'res' ? mcell({ txt: 'R', fg: '#1C6C2F', extra: '; border: 1px dashed #1C6C2F', tip: dayLabel(t) + ': frei verfügbar, nicht eingeplant' })
+        : r && r.how === 'frei' ? mcell({ txt: 'frei', fg: '#6A6555', tip: dayLabel(t) + ': frei gestellt' }) : mcell({}); }) }]);
+    matRows.forEach((r) => r.cells.forEach((c, i) => { c.td = (c.td || '') + WK(i); }));
+    matRows[0].tot = wishRow_n; matRows[matRows.length - 1].tot = matRows[matRows.length - 1].cells.filter((c) => c.txt).length;
+    // Handy-Ansicht: alle Einsätze der Person mit Standleitung, Essen und Krankmeldung
+    const appItems = [];
+    for (let t = Date.UTC(2026, 10, 16); t <= Date.UTC(2027, 0, 3); t += 864e5) {
+      const di = DAYS.indexOf(t), r = di >= 0 ? plans[di].res[p.id] : null, dt = new Date(t);
+      const date = WDL[dt.getUTCDay()] + ', ' + dt.getUTCDate() + '. ' + MONL[dt.getUTCMonth()];
+      const m = works[t] ? mealOf(p, t, st.meal) : null, key = t + '|' + p.id;
+      const mst = (on) => 'flex: 1 1 0; min-height: 40px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid ' + (on ? '#8A6A12' : '#D6D3CA') + '; background: ' + (on ? '#F3D9A0' : '#FFFFFF') + '; color: ' + (on ? '#4A3606' : '#5E5A4C');
+      const meal = m ? { hasMeal: true, vOn: m.v, eOn: m.e, vStyle: mst(m.v), eStyle: mst(m.e),
+        vText: m.v ? 'Vesper bestellt' : 'Vesper', eText: m.e ? 'Abendessen bestellt' : 'Abendessen',
+        toggleV: () => this.setState({ meal: { ...this.state.meal, [key]: { ...m, v: !m.v } } }),
+        toggleE: () => this.setState({ meal: { ...this.state.meal, [key]: { ...m, e: !m.e } } }) } : { hasMeal: false };
+      const card = (bd) => 'display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid ' + bd;
+      if (r && r.k) {
+        const L = plans[di].by[r.k].find((q) => q.id !== p.id && plans[di].res[q.id].as === 'lead');
+        appItems.push({ date, what: 'Stand ' + nameOf[r.k], sub: 'Du arbeitest als ' + ROLE_N[r.as], box: card('#9CC48E'), isSick: false, canSick: true,
+          hasLead: !!L, lead: L ? 'Standleitung: ' + L.name : '', leadTel: L ? 'tel:' + L.phone.replace(/ /g, '') : '', leadPhone: L ? L.phone : '',
+          sick: () => setFix(di, p.id, 'sick:' + r.k), ...meal });
+      } else if (r && r.how === 'krank') {
+        appItems.push({ date, what: 'Stand ' + nameOf[r.from], sub: 'Krank gemeldet. Das Büro plant Ersatz.', box: card('#E4B5AC') + '; background: #FBEDEA', isSick: true, canSick: false,
+          hasLead: false, undo: () => setFix(di, p.id, r.from), hasMeal: false });
+      }
+      myEv.filter((e) => e.t === t).forEach((e) => appItems.push({ date, what: (e.typ === 'auf' ? 'Aufbau ' : 'Abbau ') + nameOf[e.k], sub: 'Mit dem Team vom Hof', box: card('#C9B6E4'),
+        isSick: false, canSick: false, hasLead: false, ...meal }));
+    }
+    const appTab = st.appTab || 'plan', appTabStyle = (on) => 'flex: 1 1 0; min-height: 44px; border: 0; border-bottom: 3px solid ' + (on ? '#E8B33A' : 'transparent') + '; background: transparent; color: ' + (on ? '#FFFFFF' : '#B9CDB5') + '; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer';
+    const realCells = cells.filter((c) => c.real);
+    out.app = { kz: p.kz, first: p.name.split(' ')[0], name: p.name, role: ROLE_N[p.role], items: appItems,
+      count: appItems.filter((x) => !x.isSick).length + ' Einsätze in der Saison', tabPlan: appTab === 'plan', tabBogen: appTab === 'bogen',
+      planStyle: appTabStyle(appTab === 'plan'), bogenStyle: appTabStyle(appTab === 'bogen'),
+      showPlan: () => this.setState({ appTab: 'plan' }), showBogen: () => this.setState({ appTab: 'bogen', appSent: false }),
+      days: realCells.map((c, i) => ({ label: WD[new Date(DAYS[i]).getUTCDay()] + ' ' + c.date, on: c.can, toggle: c.toggle,
+        style: 'min-height: 44px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid ' + (c.can ? '#1C6C2F' : '#D6D3CA') + '; background: ' + (c.can ? '#1C6C2F' : '#FFFFFF') + '; color: ' + (c.can ? '#FFFFFF' : '#5E5A4C') })),
+      wd: wdays, driver: p.driver, setDriver: setPref('driver'), sent: !!st.appSent,
+      send: () => this.setState({ appSent: true }), toPerson: () => this.setState({ dlg: { t: 'person', id: p.id } }) };
+    out.dlgApp = dl.t === 'app';
+    out.dlgPerson = dl.t === 'person';
+    out.person = { kz: p.kz, street: p.street, city: p.city, phone: p.phone, tel: 'tel:' + p.phone.replace(/ /g, ''), name: p.name, role: ROLE_N[p.role], roleKey: p.role,
+      setRole: (e) => this.setState({ pref: { ...this.state.pref, [p.id]: { ...(this.state.pref[p.id] || {}), role: e.target.value } } }), driver: p.driver ? 'ja' : 'nein', pat: p.pat.t,
+      wish: p.wish, wish2: nameOf[p.wish2], flex: p.flex, n: s.n, w: s.w, res, wd: wdays, cells,
+      auf: p.auf, ab: p.ab, mv: p.mv, me: p.me, setAuf: setPref('auf'), setAb: setPref('ab'), setMv: setPref('mv'), setMe: setPref('me'),
+      crewN: myEv.length, meals: mv + ' / ' + me,
+      tabCal: tab === 'cal', tabSum: tab === 'sum', calStyle: tabBtn(tab === 'cal'), sumStyle: tabBtn(tab === 'sum'),
+      showCal: () => this.setState({ ptab: 'cal' }), showSum: () => this.setState({ ptab: 'sum' }),
+      tabMat: tab === 'mat', matStyle: tabBtn(tab === 'mat'), showMat: () => this.setState({ ptab: 'mat' }), first: p.name.split(' ')[0], matHead, matRows,
+      sumRows, sSell, sCrew, roleSum: ROLES.filter((r) => byRole[r]).map((r) => byRole[r] + ' × ' + eur(st.rates[r]) + ' ' + ROLE_N[r]).join(' + ') || '0 Standdienste',
+      crewRate: eur(st.rates.crew), vRate: eur(st.rates.v), eRate: eur(st.rates.e), pGross: eur(pay.gross), pDed: eur(pay.ded), pNet: eur(pay.net),
+      openApp: () => this.setState({ dlg: { t: 'app', id: p.id }, appTab: 'plan', appSent: false }),
+      roleSplit: ROLES.filter((r) => byRole[r]).map((r) => byRole[r] + ' als ' + ROLE_N[r]).join(', ') || 'keine', sSick, sV, sE, sDays: sSell + sCrew, print: () => window.print(),
+      setWish: (e) => this.setState({ wishes: { ...this.state.wishes, [p.id]: e.target.value } }),
+      toggleFlex: () => this.setState({ flex: { ...this.state.flex, [p.id]: !p.flex } }) };
+    return out;
+  }
+}
+
+const TPL = new DOMParser().parseFromString('<root>' + document.getElementById('tpl').textContent + '</root>', 'application/xml');
+if (TPL.querySelector('parsererror')) document.body.textContent = 'Vorlage fehlerhaft: ' + TPL.querySelector('parsererror').textContent;
+const comp = new Component({});
+let pending = false;
+function scheduleRender() { if (!pending) { pending = true; Promise.resolve().then(() => { pending = false; render(); }); } }
+function render() {
+  const app = document.getElementById('app'), y = window.scrollY, out = [];
+  const keep = {}; app.querySelectorAll('[data-keep]').forEach((e) => { keep[e.getAttribute('data-keep')] = e.scrollTop; });
+  TPL.documentElement.childNodes.forEach((c) => renderNode(c, comp.renderVals(), false, out));
+  app.replaceChildren(...out);
+  app.querySelectorAll('[data-keep]').forEach((e) => { const v = keep[e.getAttribute('data-keep')]; if (v) e.scrollTop = v; });
+  document.body.style.overflow = app.querySelector('[role=dialog]') ? 'hidden' : '';
+  window.scrollTo(0, y);
+}
+render();
+
+</script>
+</body>
+</html>
